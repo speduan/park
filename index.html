@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#5B8A6F"/>
+  <meta name="description" content="재우 선생님의 개인 가계부 앱"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="가계부"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="data:image/png;base64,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"/>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAVfElEQVR4nO3dy5nc1BYG0LI/kiASB+AwYOoxTLhBwATGnkIYDsCREAZ30DTurq6HSjqPffZea86HSnW0/19Hqva7E8P88OtP/8w+BoDo/vrfH+9mH0MFTnJDAh6gPwWhDSdxJ2EPEIdS8DgnbCOBD7AOheA+J+gGoQ+wPmXgMifljNAHyEsZ+MaJOAl9gIqql4HSH17wA1C1CJT70EIfgGsqlYEyH1TwA7BVhSKQ/gMKfgD2ylwE0n4wwQ9AKxmLQLoPJPgB6CVTEUjzQQQ/AKNkKALvZx9AC8IfgJEy5M7SDSbDFwDA2lbdDVjyoAU/ANGsVgSWewQg/AGIaLV8WqoArHZyAahlpZxaYrtipRMKAKdT/EcC4XcAhD8AK4qeX6ELQPSTBwC3RM6xkNsTkU8YAOwR7ZFAuB0A4Q9ARtHyLVQBiHZyAKClSDkXpgBEOikA0EuUvAtRAKKcDAAYIULuTS8AEU4CAIw2O/+mFoDZHx4AZpqZg9MKgPAHgHl5OKUACH8A+GZGLg4vAMIfAN4anY9DC4DwB4DrRubksAIg/AHgvlF5OaQACH8A2G5EbnYvAMIfAB7XOz+7FgDhDwD79czRbgVA+APAcb3ydPqfAgYAxutSANz9A0A7PXK1eQEQ/gDQXut8bVoAhD8A9NMyZ70DAAAFNSsA7v4BoL9WedukAAh/ABinRe4eLgDCHwDGO5q/3gEAgIIOFQB3/wAwz5EctgMAAAXtLgDu/gFgvr15vKsACH8AiGNPLnsEAAAFPVwA3P0DQDyP5rMdAAAo6KEC4O4fAOJ6JKftAABAQZsLgLt/AIhva17bAQCAgjYVAHf/ALCOLbltBwAACrpbANz9A8B67uW3HQAAKEgBAICCbhYA2/8AsK5bOW4HAAAKuloA3P0DwPqu5bkdAAAoSAEAgIIuFgDb/wCQx6VctwMAAAUpAABQ0JsCYPsfAPI5z3c7AABQkAIAAAW9KgC2/wEgr5c5bwcAAApSAACgIAUAAAr6rwB4/g8A+T3nvR0AAChIAQCAghQAAChIAQCAgt6dTl4ABIBq7AAAQEEKAAAUpAAAQEEKAAAUpAAAQEEKAAAUpAAAQEHv/Q0AAKjHDgAAFKQAAEBBCgAAFKQAAEBB380+AKCdP3/5/e/e/48ff/v5+97/D6C/d34FAGsYEe6tKAkQnwIAgawU8nspBxCDAgCTVAj7rZQCGE8BgEEE/nYKAfSnAEAnAr8dhQDaUwCgEYE/jkIAxykAcIDQn08ZgH0UAHiQ0I9LGYDtFADYQOivRxmA2xQAuELo56EMwFsKAJwR/HkpAvCNAgD/Evx1KAKgAFCc0EcZoCoFgJIEP+cUAapRAChF8HOPIkAVCgAlCH4epQiQnQJAaoKfoxQBslIASEnw05oiQDYKAKkIfnpTBMhCASAFwc9oigCrUwBYmuBnNkWAVb2ffQCwl/AnAuuQVdkBYDkGLlHZDWAlCgDLEPysQhFgBR4BsAThz0qsV1ZgB4DQDFJWZzeAqOwAEJbwJwPrmKjsABCOgUlWdgOIxA4AoQh/MrO+iUQBIAzDkQqsc6LwCIDpDESq8kiAmewAMJXwpzLrn5kUAKYx/MB1wDweATCcgQeXeSTASHYAGEr4w3WuD0ZSABjGcIP7XCeMogAwhKEG27leGME7AHRlkMEx3gugFzsAdCP84TjXEb0oAHRhaEE7rid6UABozrCC9lxXtKYA0JQhBf24vmhJAaAZwwn6c53RigJAE4YSjON6owUFgMMMIxjPdcdRCgCHGEIwj+uPIxQAdjN8YD7XIXspAOxi6EAcrkf2UAB4mGED8bgueZR/C4CHGDJr+Pr5Y/O/H//h0xff/QL82wFspQCwmfCPo0fAH6UgxKEEsIUCwCbCf56IYb+VUjCPEsA9CgB3Cf+xVg78exSCsZQAblEAuEn495c58O9RCPpTArhGAeAq4d9P5dC/RhnoRwngEgWAi4R/e0J/O2WgPSWAc9/NPgDITvA/7vmcKQLQjx0A3nD3f5zQb08ZOM4uAC8pALwi/I8R/P0pAscoATxTAPiP8N9P8I+nCOynBHA6KQD8S/jvI/jnUwT2UQLwEiDsIPjj8MIg7GMHAHf/DxD88SkC29kFqE0BKE74byP416MIbKME1KUAFCb87xP861ME7lMCano/+wAgKuGfg+8RLrMDUJS7/+sERl52A66zC1CPAlCQ8L9M8NehCFymBNTiEUAxwv8y4V+L7/sy86EWBYDyhEFNvneq8wigEO3+NQHAM48EXvMooAY7AEUI/9eEPy9ZD6+ZFzUoAJRj2HOJdUE1HgEUoM0/MeDZyiOBJx4F5GYHIDnh/0T48wjr5Yn5kZsCQHqGOXtYN2SnACSmvRviHGP9mCOZKQCkZXjTgnVEVgpAUtVbu6FNS9XXU/V5kpVfASRU+WKtPqjpr/IvBPwqIBc7AKQh/BnBOiMLBSCZqnf/hjIjVV1vVedLVgoAy6s6jJnLumN1CkAiFdu5IcxMFddfxTmTlQIAAAUpAElUbOUV776Ip+I6rDhvMlIAWFLFoUtc1iMrUgASqNbGDVsiqrYuq82djBQAllJtyLIW65OVKACLq9TCDVdWUGmdVpo/GSkALKHSUGV91isrUAAWpn0Ds5lD61IACM/dFCuybolOAVhUldZtiLKyKuu3yjzKRgEgrCrDk9ysY6JSABakbQPRmEvrUQAIyV0TmVjPRKQAEI5hSUbWNdEoAIvJvs1mSJJZ9vWdfT5lowAAQEEKwEKyt+vsd0dwOuVf59nnVCYKAAAUpAAsInurzn5XBC9lX+/Z51UWCgDTZR+GcIl1z2zfzT4AoK8Pn77s/m+/fv7Y8EiASN798OtP/8w+CG7LvJ3mLqitI2G/lVLQ1odPX9Je3z/+9rPrOzA7ALCwEYF/7/+pEMCaFACmcfe/z4zQv+Xl8SgDj/v6+eP3mXcBiMtLgMFl3v7nMR8+fQkX/udWOEbGMb9iUwCYwt3/diuG6orHPJPrgRk8AoCgMgTo82fwaADi8SuAwLJun7nbuS1D8F+jCNyW9V0AvwaIyQ4ABJE5+J/ZEYA4vAPAUO7+L6sQ/i9V+7xbuT4YSQEIKuv2P69Vflmu8mevxjyLSQFgGHc3rwm/J87Da64TRlEAYAKh95rzAeMpAAzhruaJbe/rnJtvXC+MoAAE5HlZTsJtG+cpJ3MtHgUABhBqj3G+oD8FgO6qb2cKs32qn7fq1w39KQDQUfUQO8r5g34UgGCyPSerfBcjvNqofB6zXT/Z5tvqFADooHJo9eB8QnsKAAAUpADQTbbty63crfZR9bxWvY7oTwEIxPOx9VUNqVGc3/WZc3EoANCIcBrDeYY2FAC6sG0J7bie6EEBgAbclY7lfMNxCgAcJIzmcN7hGAUgCC/GAFWYdzEoADRX6Xmlu9C5Kp3/StcVYygAAFCQAgA7Vbr7jMz3APsoAABQkAJAU1WeU7rrjKXK91Hl+mIMBQAAClIAAvCTmLVUudtcje9lLebefAoAABSkAMAD3GXG5vuB7RQAmvGCEvTnOqMVBQAAClIAYCPby2vwPcE2CgAAFKQAAEBBCgAAFKQATOaPYazBc+W1+L7WYP7NpQAAQEEKAE34bTKM43qjBQUAAApSAACgIAUA7vBC2Zp8b3CbAgAABSkAAFCQAgAABSkAAFCQAgAABSkAAFCQAgAABSkAAFCQAgAABSkAAFCQAgAABSkAAFCQAgAABSkAAFCQAgB3fP38cfYhsIPvDW5TAACgIAUAAApSAGjiw6cvf88+BqjC9UYLCgAAFKQATPbjbz9/P/sYuM8LZWvxfa3B/JtLAQCAghQAAChIAQCAghQA2Mhz5TX4nmAbBQAAClIAaMZvk6E/1xmtKADwANvLsfl+YDsFAAAKUgAC8Mcw1uIuMybfy1rMvfkUAAAoSAGgqSovKLnbjKXK91Hl+mIMBQAAClIAYKcqd53R+R5gHwUAAApSAGiu0nNKd59zVTr/la4rxlAAgvCTGKAK8y4GBQAOqnQXGonzDscoANCAMBrL+YbjFAC68LwS2nE90YMCAI24Kx3DeYY2FIBAvBizPuHUl/O7PnMuDgWAbqpuWwqpPqqe16rXEf0pAABQkAIAHVS9W+3F+YT2FIBgsj0fq7x9KbTaqHwes10/2ebb6hQA6KhyeLXg/EE/CgDdZbuLeZQQ26f6eat+3dCfAgADVA+zRzlf0J8CEJDnZDkJtW2cp5zMtXgUAIawnfnk6+ePAu4K5+Yb1wsjKAAwgaB7zfmA8RQAhnFX85rQe+I8vOY6YRQFICjPy2qovO1d+bNXY57FpAAwlLuby6oFYbXPu5Xrg5G+m30AwJPnUPzw6cvkI+lH8EMc73749ad/Zh8E1/35y+8p7wi+fv5oS/COTEVA8N+X9e7f9n9cdgAgqAw7AoIf4vIOAFNkvdvpYcWX5VY85plcD8ygAARn+4xnK4TqCsfIOOZXbB4BMM2HT1/+9i7A414GbITHAwL/GHf/zKIAwMLOw3dEIRD4kINfASwi668BTie/COjtSCkQ9n1lvvu3/R+fHQBITogDl3gJkOky3wXBNdY9sykAi8i+nWYYUkn29Z59XmWhAABAQQrAQrK36ux3RXA65V/n2edUJgoAABSkACwme7vOfndEbdnXd/b5lI0CQDjZhyQ1WddEowAQkmFJJtYzESkAC7LNBkRjLq1HASAsd01kYB0TlQKwqCpt2/BkZVXWb5V5lI0CQHhVhii5WLdEpwAsTOsGZjOH1qUAsAR3U6zEemUFCsDiKrVvQ5UVVFqnleZPRgoAS6k0XFmP9clKFIAEqrVwQ5aIqq3LanMnIwWAJVUbtsRmPbIiBSCJim3c0CWCiuuw4rzJSAEAgIIUgEQqtvKKd1/EUXH9VZwzWSkALK/iEGY+647VKQDJVG3nhjEjVV1vVedLVgoAaVQdyoxlnZHFux9+/emf2QdBe3/+8nvpIfX180d3KjRVPfjd/edjByCp6hdr9WFNW9XXU/V5kpUCQFrVhzZtWEdkpQAkprUb3hxj/ZgjmSkApGeIs4d1Q3YKQHLa+xPDnEdYL0/Mj9z8CqCI6r8KeMkvBLhG8H8j/POzA0A5hjyXWBdUowAUoc2/ZtjzkvXwmnlRg0cAxXgU8JZHAnUJ/reEfx12AChPCNTke6c6BaAY7f4yYVCL7/sy86EWjwCK8ijgOo8E8hL81wn/ehSAwpSA2xSBPAT/bcK/Jo8A4AqhkYPvES6zA1CcXYBt7AasR/Bv4+6/LgUAJeABikB8gn874V+bAsDpdFICHqUIxCP4HyP8+W72AcCKnsNGEZhP8MM+dgD4j12A/RSB8QT/fu7+OZ0UAM4oAccoAv0J/mOEP88UAN5QAo5TBNoT/McJf15SALhICWhHGdhP6Lcj/DnnJUDozAuDjxP80J8dAK6yC9CPMvCW0O/H3T+XKADcpAT0V7kMCP3+hD/XKADcpQSMlbkQCPyxhD+3KABsogTMs3IhEPjzCH/uUQDYTAmII2IpEPZxCH+2UAB4iBKwhh4FQcCvQfizlQLAw5QAiEn484j3sw+A9RgyEI/rkkcpAOxi2EAcrkf2UADYzdCB+VyH7KUAcIjhA/O4/jhCAeAwQwjGc91xlAJAE4YRjON6owUFgGYMJejPdUYrCgBNGU7Qj+uLlhQAmjOkoD3XFa0pAHRhWEE7rid6UADoxtCC41xH9OLfAmAI/34APEbw05sdAIYwzGA71wsjKAAMY6jBfa4TRlEAGMpwg+tcH4zkHQCm8V4APBH8zGAHgGkMPXAdMI8CwFSGH5VZ/8zkEQBheCRAFYKfCOwAEIahSAXWOVEoAIRiOJKZ9U0kHgEQlkcCZCH4icgOAGEZmmRgHROVHQCWYDeA1Qh+orMDwBIMU1ZivbICOwAsx24AUQl+VqIAsCxFgCgEPyvyCIBlGbpEYB2yKjsApGA3gNEEP6tTAEhFEaA3wU8WCgApKQK0JvjJRgEgNUWAowQ/WSkAlKAI8CjBT3YKAKUoAtwj+KlCAaAkRYBzgp9qFABKUwQQ/FSlAMC/lIE6hD4oAPCGIpCX4IdvFAC4QhHIQ/DDWwoAbKAMrEfow20KADxIGYhL6MN2CgAcoAzMJ/RhHwUAGlEGxhH6cJwCAJ0oBO0IfGhPAYBBFILtBD70pwDAJArBNwIfxlMAIJAKpUDYQwwKACxipXIg5CE+BQASGVEShDvkoAAAQEHvZx8AADCeAgAABSkAAFCQAgAABb3/639/vJt9EADAWHYAAKAgBQAAClIAAKAgBQAAClIAAKAgBQAAClIAAKCg96fT6eRvAQBAHX/97493dgAAoCAFAAAKUgAAoCAFAAAK+q8AeBEQAPJ7zns7AABQkAIAAAUpAABQ0KsC4D0AAMjrZc7bAQCAghQAACjoTQHwGAAA8jnPdzsAAFCQAgAABV0sAB4DAEAel3LdDgAAFKQAAEBBVwuAxwAAsL5reW4HAAAKulkA7AIAwLpu5bgdAAAoSAEAgILuFgCPAQBgPffy2w4AABS0qQDYBQCAdWzJbTsAAFDQ5gJgFwAA4tua13YAAKCghwqAXQAAiOuRnLYDAAAFPVwA7AIAQDyP5rMdAAAoaFcBsAsAAHHsyeXdOwBKAADMtzePPQIAgIIOFQC7AAAwz5EctgMAAAUdLgB2AQBgvKP522QHQAkAgHFa5G6zRwBKAAD01ypvvQMAAAU1LQB2AQCgn5Y523wHQAkAgPZa52uXRwBKAAC00yNXvQMAAAV1KwB2AQDguF552nUHQAkAgP165mj3RwBKAAA8rnd+DnkHQAkAgO1G5OawlwCVAAC4b1ReDv0VgBIAANeNzMnhPwNUAgDgrdH5OOXvACgBAPDNjFyc9oeAlAAAmJeHU/8SoBIAQGUzc3D6nwJWAgCoaHb+TS8Ap9P8kwAAI0XIvRAF4HSKcTIAoLcoeRemAJxOcU4KAPQQKedCFYDTKdbJAYBWouVbqIM598OvP/0z+xgA4Ihowf8s3A7AS1FPGgBsETnHQheA0yn2yQOAa6LnV+iDO+eRAADRRQ/+Z+F3AF5a5aQCUNNKObVUATid1jq5ANSxWj4tdbDnPBIAYLbVgv/Zkgd9ThEAYLRVg//Zco8ALln9SwBgLRlyZ/kPcM5uAAC9ZAj+Z2k+yDlFAIBWMgX/s3Qf6JwiAMBeGYP/WdoPdk4RAGCrzMH/LP0HPKcIAHBNheB/VuaDXqIMAFAp9F8q+aHPKQIA9VQN/melP/wlygBAXtVD/yUn4gZlAGB9Qv8yJ2UjZQBgHUL/PidoJ4UAIA6B/zgnrCGlAKA/Yd/G/wEHUKh+93Sl3QAAAABJRU5ErkJggg=="/>
+  <title>💰 가계부</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    html,body{height:100%;font-family:'Noto Sans KR',sans-serif;background:#F7F5F2;overscroll-behavior:none;}
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:#D4CFCA;border-radius:4px;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useMemo, useEffect } = React;
+const { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis } = Recharts;
+
+const C = {
+  bg:"#F7F5F2", card:"#FFFFFF", text:"#1C1917", sub:"#78716C",
+  sage:"#5B8A6F", sageLight:"#EAF2EE", terracotta:"#C0664A",
+  terracottaLight:"#FAF0ED", amber:"#C89A42", amberLight:"#FDF6E7",
+  blue:"#4A72A0", blueLight:"#EEF3FA", border:"#E8E4DF",
+  shadow:"0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)",
+};
+
+const PRESET_ICONS = ["🚌","🚗","✈️","🏠","🏢","🔥","💊","🏥","💪","💡","📱","💻","🎁","💰","📦","🤖","🛡️","🚨","💐"];
+const PRESET_COLORS = ["#E8956D","#7BB5E5","#C490D1","#E57B7B","#7BC9B5","#98B4E5","#E5C46E","#AAAAAA","#5B8A6F","#C0664A","#C89A42","#4A72A0","#F28B82","#81C995","#FFB74D","#BA68C8","#4FC3F7","#A5D6A7","#FF8A65","#90A4AE"];
+
+const INIT_CATS = [
+  {id:"식비",    name:"식비",    icon:"🍚", color:"#E8956D"},
+  {id:"교통",    name:"교통",    icon:"🚌", color:"#7BB5E5"},
+  {id:"의료",    name:"의료",    icon:"💊", color:"#E57B7B"},
+  {id:"문화",    name:"문화",    icon:"🎬", color:"#7BC9B5"},
+  {id:"통신",    name:"통신",    icon:"📡", color:"#98B4E5"},
+  {id:"교육",    name:"교육",    icon:"📚", color:"#E5C46E"},
+  {id:"EBS방송", name:"EBS방송", icon:"📺", color:"#BA68C8"},
+  {id:"휴대폰",  name:"휴대폰",  icon:"📱", color:"#4FC3F7"},
+  {id:"책",      name:"책",      icon:"📖", color:"#81C995"},
+  {id:"기타",    name:"기타",    icon:"📦", color:"#AAAAAA"},
+];
+
+const today = new Date();
+const YYYY  = today.getFullYear();
+const fmt   = (n) => Number(n).toLocaleString("ko-KR");
+const fmtDate=(d)=>{ const dt=new Date(d); return `${dt.getMonth()+1}/${dt.getDate()}`; };
+const pad   = (n) => String(n).padStart(2,"0");
+
+const buildSampleTxns = () => {
+  const list=[]; let id=1;
+  for(let mo=1;mo<=12;mo++){
+    const m=pad(mo);
+    list.push({id:id++,date:`${YYYY}-${m}-01`,type:"income",amount:2800000,category:"급여",desc:`${mo}월 급여`,isRecurring:true});
+    if(mo%3===0) list.push({id:id++,date:`${YYYY}-${m}-15`,type:"income",amount:200000,category:"부수입",desc:"과외비",isRecurring:false});
+    list.push({id:id++,date:`${YYYY}-${m}-03`,type:"expense",amount:800000,category:"기타",desc:"월세",isRecurring:true});
+    list.push({id:id++,date:`${YYYY}-${m}-05`,type:"expense",amount:120000,category:"통신",desc:"핸드폰 + 인터넷",isRecurring:true});
+    list.push({id:id++,date:`${YYYY}-${m}-06`,type:"expense",amount:35000,category:"문화",desc:"OTT 구독",isRecurring:true});
+    list.push({id:id++,date:`${YYYY}-${m}-${pad(2+mo%5)}`,type:"expense",amount:45000+mo*1000,category:"교통",desc:"교통카드 충전",isRecurring:false});
+    list.push({id:id++,date:`${YYYY}-${m}-${pad(7+mo%4)}`,type:"expense",amount:65000+mo*2000,category:"식비",desc:"마트 장보기",isRecurring:false});
+    list.push({id:id++,date:`${YYYY}-${m}-${pad(10+mo%6)}`,type:"expense",amount:35000+mo*1500,category:"식비",desc:"외식",isRecurring:false});
+    if(mo%4===1) list.push({id:id++,date:`${YYYY}-${m}-${pad(15+mo%5)}`,type:"expense",amount:30000,category:"의료",desc:"병원",isRecurring:false});
+    list.push({id:id++,date:`${YYYY}-${m}-${pad(20+mo%6)}`,type:"expense",amount:25000+mo*300,category:"문화",desc:"카페",isRecurring:false});
+    list.push({id:id++,date:`${YYYY}-${m}-${pad(22+mo%5)}`,type:"expense",amount:15000+mo*200,category:"교육",desc:"책 구매",isRecurring:false});
+  }
+  return list;
+};
+
+const INIT_TRANSACTIONS = buildSampleTxns();
+const INIT_BUDGETS = {식비:400000,교통:80000,의료:100000,문화:80000,통신:130000,교육:100000,EBS방송:20000,휴대폰:80000,책:30000,기타:900000};
+const INIT_GOALS = [
+  {id:1,name:"여행 적금 ✈️",target:3000000,current:1200000,deadline:`${YYYY+1}-06-30`,color:C.sage},
+  {id:2,name:"비상금 통장 🛡️",target:5000000,current:2800000,deadline:`${YYYY+1}-12-31`,color:C.amber},
+];
+const INIT_LOANS = [{id:1,name:"주택 전세자금 대출",total:30000000,remaining:22000000,monthly:350000,rate:3.5}];
+const INIT_INVESTMENTS = [{id:1,name:"ETF (S&P 500)",amount:2000000,returns:8.2},{id:2,name:"국내 적금",amount:1500000,returns:3.8}];
+const INIT_ALLOWANCES = [
+  {id:1, name:"정근수당",   icon:"📅", color:"#7BB5E5", items:[
+    {id:101, month:"1월", amount:"", received:false},
+    {id:102, month:"7월", amount:"", received:false},
+  ]},
+  {id:2, name:"성과상여금", icon:"🏆", color:"#E5C46E", items:[
+    {id:201, month:"3월", amount:"", received:false},
+  ]},
+  {id:3, name:"명절휴가비", icon:"🎁", color:"#E8956D", items:[
+    {id:301, month:"추석", amount:"", received:false},
+    {id:302, month:"설날", amount:"", received:false},
+  ]},
+];
+const MONTH_NAMES = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
+const EMPTY_LOAN = {name:"",total:"",remaining:"",monthly:"",rate:""};
+const EMPTY_INV  = {name:"",amount:"",returns:""};
+const EMPTY_CAT  = {name:"",icon:"📦",color:"#AAAAAA",budget:""};
+const EMPTY_GOAL = {name:"",target:"",current:"",deadline:"",color:C.sage};
+const GOAL_COLORS = [C.sage,C.amber,C.blue,C.terracotta,"#BA68C8","#4FC3F7","#81C995","#FF8A65"];
+const STORAGE_KEY = "jaewoo-budget-app-v1";
+
+const txnIcon = (t, catMap) => t.type==="income" ? "💰" : (catMap[t.category]?.icon || "💸");
+
+function Field({label,value,onChange,type="text",placeholder="",unit=""}){
+  const isNum = type==="number";
+  // 숫자 입력 시 콤마 포맷
+  const displayVal = isNum && value!=="" ? Number(String(value).replace(/,/g,"")).toLocaleString("ko-KR") : value;
+  const handleChange = (e) => {
+    if(isNum){
+      const raw = e.target.value.replace(/,/g,"").replace(/[^0-9.]/g,"");
+      onChange(raw);
+    } else {
+      onChange(e.target.value);
+    }
+  };
+  return(
+    <div style={{marginBottom:12}}>
+      <div style={{fontSize:11,color:C.sub,fontWeight:500,letterSpacing:"0.5px",textTransform:"uppercase",marginBottom:5}}>{label}</div>
+      <div style={{position:"relative"}}>
+        <input style={{background:C.bg,border:`1.5px solid ${C.border}`,borderRadius:10,padding:"10px 14px",fontSize:14,fontFamily:"'Noto Sans KR',sans-serif",width:"100%",color:C.text,outline:"none",boxSizing:"border-box"}}
+          type={isNum?"text":type} inputMode={isNum?"numeric":"text"}
+          placeholder={placeholder} value={isNum?displayVal:value} onChange={handleChange}/>
+        {unit&&<span style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",fontSize:13,color:C.sub}}>{unit}</span>}
+      </div>
+    </div>
+  );
+}
+
+function BudgetApp(){
+  const [loaded,setLoaded]             = useState(false);
+  const [tab,setTab]                   = useState("home");
+  const [currentMonth,setCurrentMonth] = useState(today.getMonth());
+  const [txns,setTxns]                 = useState(INIT_TRANSACTIONS);
+  const [cats,setCats]                 = useState(INIT_CATS);
+  const [budgets,setBudgets]           = useState(INIT_BUDGETS);
+  const [loans,setLoans]               = useState(INIT_LOANS);
+  const [investments,setInvestments]   = useState(INIT_INVESTMENTS);
+  const [allowances,setAllowances]     = useState(INIT_ALLOWANCES);
+  const [allowSheet,setAllowSheet]     = useState(false); // 전체 내역 시트
+  const [allowAddSheet,setAllowAddSheet] = useState(false); // 수령 입력 시트
+  const [allowForm,setAllowForm]       = useState({allowId:null,itemId:null,amount:"",date:`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`});
+  const [showAdd,setShowAdd]           = useState(false);
+  const [calendarView,setCalendarView] = useState(false);
+  const [newTxn,setNewTxn]             = useState({type:"expense",amount:"",category:"식비",desc:"",date:`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`,isRecurring:false,isBenefit:false});
+  const [showPicker,setShowPicker]     = useState(false);
+  const [loanModal,setLoanModal]       = useState(null);
+  const [loanForm,setLoanForm]         = useState(EMPTY_LOAN);
+  const [invModal,setInvModal]         = useState(null);
+  const [invForm,setInvForm]           = useState(EMPTY_INV);
+  const [payModal,setPayModal]         = useState(null);
+  const [payAmount,setPayAmount]       = useState("");
+  const [catModal,setCatModal]         = useState(null);
+  const [catForm,setCatForm]           = useState(EMPTY_CAT);
+  const [txnModal,setTxnModal]         = useState(null);
+  const [txnForm,setTxnForm]           = useState({});
+  const [confirmDel,setConfirmDel]     = useState(null);
+  const [welfareTotal,setWelfareTotal] = useState(1700000);
+  const [welfareEdit,setWelfareEdit]   = useState(false);
+  const [welfareTmp,setWelfareTmp]     = useState("");
+  const [welfareSheet,setWelfareSheet] = useState(false);
+  const [welfareAdd,setWelfareAdd]     = useState(false);
+  const [welfareForm,setWelfareForm]   = useState({amount:"",desc:"",category:"식비",date:`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`});
+  const [welfareCats,setWelfareCats]   = useState([
+    {id:"w1",name:"식비",  icon:"🍚", color:"#E8956D"},
+    {id:"w2",name:"책",    icon:"📖", color:"#81C995"},
+    {id:"w3",name:"문구",  icon:"✏️", color:"#98B4E5"},
+    {id:"w4",name:"교육",  icon:"📚", color:"#E5C46E"},
+    {id:"w5",name:"의료",  icon:"💊", color:"#E57B7B"},
+    {id:"w6",name:"기타",  icon:"📦", color:"#AAAAAA"},
+  ]);
+  const [welfareCatEdit,setWelfareCatEdit] = useState(false); // 복지비 카테고리 관리 시트
+  const [welfareCatForm,setWelfareCatForm] = useState({name:"",icon:"🍚",color:"#E8956D"});
+  const [selectedDay,setSelectedDay]   = useState(null);
+  const [saveMsg,setSaveMsg]           = useState("");
+
+  const goMonth=(d)=>{ const n=currentMonth+d; if(n>=0&&n<=11) setCurrentMonth(n); };
+  const isCurrentMonth=currentMonth===today.getMonth();
+
+  /* ── localStorage 불러오기 ── */
+  useEffect(()=>{
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const d=JSON.parse(raw);
+        if(d.txns)        setTxns(d.txns);
+        if(d.cats)        setCats(d.cats);
+        if(d.budgets)     setBudgets(d.budgets);
+        if(d.loans)       setLoans(d.loans);
+        if(d.allowances)  setAllowances(d.allowances);
+        if(d.investments) setInvestments(d.investments);
+        if(d.welfareTotal!==undefined) setWelfareTotal(d.welfareTotal);
+        if(d.welfareCats)             setWelfareCats(d.welfareCats);
+      }
+    }catch(e){}
+    setLoaded(true);
+  },[]);
+
+  /* ── localStorage 자동저장 ── */
+  useEffect(()=>{
+    if(!loaded) return;
+    try{
+      localStorage.setItem(STORAGE_KEY,JSON.stringify({txns,cats,budgets,loans,investments,allowances,welfareTotal,welfareCats}));
+      setSaveMsg("✓");
+      const t=setTimeout(()=>setSaveMsg(""),1500);
+      return ()=>clearTimeout(t);
+    }catch(e){}
+  },[txns,cats,budgets,allowances,loans,investments,loaded]);
+
+  const monthTxns   = useMemo(()=>txns.filter(t=>{const d=new Date(t.date);return d.getFullYear()===YYYY&&d.getMonth()===currentMonth;}),[txns,currentMonth]);
+  const visibleTxns = useMemo(()=>monthTxns.filter(t=>!t.isBenefit),[monthTxns]); // 홈·기록 표시용 (복지비 제외)
+  const totalIncome  = useMemo(()=>monthTxns.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),[monthTxns]);
+  const totalExpense = useMemo(()=>monthTxns.filter(t=>t.type==="expense"&&!t.isBenefit).reduce((s,t)=>s+t.amount,0),[monthTxns]);
+  const balance      = totalIncome-totalExpense;
+  const savingRate   = totalIncome>0?Math.round((balance/totalIncome)*100):0;
+  const catExpenses  = useMemo(()=>{const map={};monthTxns.filter(t=>t.type==="expense"&&!t.isBenefit).forEach(t=>{map[t.category]=(map[t.category]||0)+t.amount;});return map;},[monthTxns]);
+  const welfareUsed  = useMemo(()=>txns.filter(t=>t.isBenefit).reduce((s,t)=>s+t.amount,0),[txns]);
+  const catMap       = useMemo(()=>{const m={};cats.forEach(c=>m[c.id]=c);return m;},[cats]);
+
+  const addTxn=()=>{
+    if(!newTxn.amount||!newTxn.desc) return;
+    setTxns(p=>[...p,{...newTxn,id:Date.now(),amount:Number(newTxn.amount)}]);
+    setNewTxn({type:"expense",amount:"",category:"식비",desc:"",date:`${YYYY}-${pad(currentMonth+1)}-${pad(today.getDate())}`,isRecurring:false,isBenefit:false});
+    setShowAdd(false);
+  };
+
+  const openEditTxn=(t)=>{ setTxnForm({type:t.type,amount:t.amount,category:t.category,desc:t.desc,date:t.date,isRecurring:t.isRecurring}); setTxnModal(t); };
+  const saveTxn=()=>{ if(!txnForm.amount||!txnForm.desc) return; setTxns(p=>p.map(t=>t.id===txnModal.id?{...t,...txnForm,amount:Number(txnForm.amount)}:t)); setTxnModal(null); };
+
+  const openAddCat=()=>{ setCatForm(EMPTY_CAT); setCatModal("add"); };
+  const openEditCat=(c)=>{ setCatForm({name:c.name,icon:c.icon,color:c.color,budget:budgets[c.id]||""}); setCatModal(c); };
+  const saveCat=()=>{
+    if(!catForm.name.trim()) return;
+    if(catModal==="add"){
+      const nid=catForm.name.trim();
+      setCats(p=>[...p,{id:nid,name:nid,icon:catForm.icon,color:catForm.color}]);
+      if(catForm.budget) setBudgets(p=>({...p,[nid]:Number(catForm.budget)}));
+    } else {
+      const oid=catModal.id, nid=catForm.name.trim();
+      if(oid!==nid){
+        setTxns(p=>p.map(t=>t.category===oid?{...t,category:nid}:t));
+        setCats(p=>p.map(c=>c.id===oid?{...c,id:nid,name:nid,icon:catForm.icon,color:catForm.color}:c));
+        setBudgets(p=>{const n={...p};if(n[oid]!==undefined){n[nid]=catForm.budget?Number(catForm.budget):n[oid];delete n[oid];}return n;});
+      } else {
+        setCats(p=>p.map(c=>c.id===oid?{...c,icon:catForm.icon,color:catForm.color}:c));
+        if(catForm.budget) setBudgets(p=>({...p,[oid]:Number(catForm.budget)}));
+      }
+    }
+    setCatModal(null);
+  };
+  const deleteCat=(id)=>{ setCats(p=>p.filter(c=>c.id!==id)); setBudgets(p=>{const n={...p};delete n[id];return n;}); setConfirmDel(null); };
+
+  // 기타수당 수령 처리
+  const saveAllowAmt=()=>{
+    if(!allowForm.amount||!allowForm.allowId) return;
+    setAllowances(p=>p.map(a=>a.id===allowForm.allowId
+      ?{...a,items:a.items.map(item=>item.id===allowForm.itemId
+        ?{...item,amount:Number(allowForm.amount),received:true,date:allowForm.date}
+        :item)}
+      :a));
+    setAllowAddSheet(false);
+    setAllowForm({allowId:null,itemId:null,amount:"",date:`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`});
+  };
+
+  const openAddLoan=()=>{ setLoanForm(EMPTY_LOAN); setLoanModal("add"); };
+  const openEditLoan=(l)=>{ setLoanForm({name:l.name,total:l.total,remaining:l.remaining,monthly:l.monthly,rate:l.rate}); setLoanModal(l); };
+  const saveLoan=()=>{
+    if(!loanForm.name||!loanForm.total) return;
+    const item={name:loanForm.name,total:Number(loanForm.total),remaining:Number(loanForm.remaining||loanForm.total),monthly:Number(loanForm.monthly),rate:Number(loanForm.rate)};
+    if(loanModal==="add") setLoans(p=>[...p,{...item,id:Date.now()}]);
+    else setLoans(p=>p.map(l=>l.id===loanModal.id?{...l,...item}:l));
+    setLoanModal(null);
+  };
+
+  const openAddInv=()=>{ setInvForm(EMPTY_INV); setInvModal("add"); };
+  const openEditInv=(inv)=>{ setInvForm({name:inv.name,amount:inv.amount,returns:inv.returns}); setInvModal(inv); };
+  const saveInv=()=>{
+    if(!invForm.name||!invForm.amount) return;
+    const item={name:invForm.name,amount:Number(invForm.amount),returns:Number(invForm.returns||0)};
+    if(invModal==="add") setInvestments(p=>[...p,{...item,id:Date.now()}]);
+    else setInvestments(p=>p.map(i=>i.id===invModal.id?{...i,...item}:i));
+    setInvModal(null);
+  };
+
+  const applyPayment=()=>{
+    const amt=Number(payAmount);
+    if(!amt||amt<=0){setPayModal(null);return;}
+    if(payModal.type==="loan") setLoans(p=>p.map(l=>l.id===payModal.id?{...l,remaining:Math.max(0,l.remaining-amt)}:l));
+    else setInvestments(p=>p.map(i=>i.id===payModal.id?{...i,amount:i.amount+amt}:i));
+    setPayAmount(""); setPayModal(null);
+  };
+
+  const pieData=Object.entries(catExpenses).map(([name,value])=>({name,value}));
+  const barData=cats.map(c=>({name:c.name,예산:budgets[c.id]||0,지출:catExpenses[c.id]||0})).filter(d=>d.예산>0||d.지출>0);
+  // 월별 수입·지출 추이 (올해 전체)
+  const monthlyData=useMemo(()=>MONTH_NAMES.map((name,i)=>{
+    const mo=txns.filter(t=>{const d=new Date(t.date);return d.getFullYear()===YYYY&&d.getMonth()===i&&!t.isBenefit;});
+    return{name:name.replace("월",""),수입:mo.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),지출:mo.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0)};
+  }),[txns]);
+  // 정기 vs 변동 지출
+  const recurringExp=visibleTxns.filter(t=>t.type==="expense"&&t.isRecurring).reduce((s,t)=>s+t.amount,0);
+  const variableExp=visibleTxns.filter(t=>t.type==="expense"&&!t.isRecurring).reduce((s,t)=>s+t.amount,0);
+  const calDays=useMemo(()=>{
+    const first=new Date(YYYY,currentMonth,1),last=new Date(YYYY,currentMonth+1,0),days=[];
+    for(let i=0;i<first.getDay();i++) days.push(null);
+    for(let d=1;d<=last.getDate();d++){
+      const dateStr=`${YYYY}-${pad(currentMonth+1)}-${pad(d)}`;
+      days.push({day:d,date:dateStr,txns:txns.filter(t=>t.date===dateStr&&!t.isBenefit)});
+    }
+    return days;
+  },[txns,currentMonth]);
+  const totalInvested  = investments.reduce((s,i)=>s+i.amount,0);
+  const totalInvReturn = investments.reduce((s,i)=>s+Math.round(i.amount*(i.returns/100)),0);
+
+  const S={
+    app:      {background:C.bg,minHeight:"100vh",maxWidth:480,margin:"0 auto",position:"relative",fontFamily:"'Noto Sans KR',sans-serif"},
+    header:   {background:C.card,borderBottom:`1px solid ${C.border}`,padding:"14px 16px 10px",position:"sticky",top:0,zIndex:10},
+    body:     {padding:"14px 14px 90px"},
+    card:     {background:C.card,borderRadius:16,padding:"18px 20px",boxShadow:C.shadow,marginBottom:12},
+    label:    {fontSize:11,color:C.sub,fontWeight:500,letterSpacing:"0.5px",textTransform:"uppercase",marginBottom:4},
+    row:      {display:"flex",alignItems:"center",justifyContent:"space-between"},
+    pill:     (color,bg)=>({background:bg,color:color,fontSize:11,fontWeight:600,padding:"3px 8px",borderRadius:20}),
+    tabBar:   {position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:480,background:C.card,borderTop:`1px solid ${C.border}`,display:"flex",zIndex:20,paddingBottom:"env(safe-area-inset-bottom)"},
+    tabBtn:   (a)=>({flex:1,padding:"10px 0 8px",border:"none",background:"none",cursor:"pointer",color:a?C.sage:C.sub,fontSize:18,display:"flex",flexDirection:"column",alignItems:"center",gap:2}),
+    tabLabel: (a)=>({fontSize:10,fontWeight:a?700:400,color:a?C.sage:C.sub}),
+    btn:      (color,bg)=>({background:bg,color:color,border:"none",borderRadius:12,padding:"11px 20px",fontFamily:"'Noto Sans KR',sans-serif",fontSize:14,fontWeight:600,cursor:"pointer",width:"100%"}),
+    input:    {background:C.bg,border:`1.5px solid ${C.border}`,borderRadius:10,padding:"10px 14px",fontSize:14,fontFamily:"'Noto Sans KR',sans-serif",width:"100%",color:C.text,outline:"none",boxSizing:"border-box"},
+    txnItem:  {display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:`1px solid ${C.border}`},
+    catIcon:  (cat)=>({width:38,height:38,borderRadius:12,background:(catMap[cat]?.color||"#aaa")+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}),
+    prog:     ()=>({height:6,borderRadius:6,background:C.border,overflow:"hidden"}),
+    progFill: (pct,color)=>({height:"100%",width:`${Math.min(pct,100)}%`,background:color,borderRadius:6,transition:"width 0.4s ease"}),
+    goalCard: (color)=>({background:C.card,borderRadius:16,padding:"16px 18px",boxShadow:C.shadow,marginBottom:10,borderLeft:`4px solid ${color}`}),
+    fab:      {position:"fixed",bottom:80,right:"calc(50% - 220px)",width:54,height:54,borderRadius:27,background:C.sage,color:"#fff",border:"none",fontSize:26,cursor:"pointer",boxShadow:"0 4px 12px rgba(91,138,111,0.4)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:15},
+    overlay:  {position:"fixed",inset:0,background:"rgba(0,0,0,0.4)",zIndex:25,display:"flex",alignItems:"flex-end"},
+    sheet:    {background:C.card,borderRadius:"20px 20px 0 0",width:"100%",maxWidth:480,margin:"0 auto",padding:"24px 20px 40px",maxHeight:"90vh",overflowY:"auto"},
+    toggleRow:{display:"flex",background:C.bg,borderRadius:10,padding:3,marginBottom:16},
+    toggleBtn:(a)=>({flex:1,padding:"8px 0",borderRadius:8,border:"none",background:a?C.card:"transparent",color:a?C.text:C.sub,fontFamily:"'Noto Sans KR',sans-serif",fontSize:13,fontWeight:a?600:400,cursor:"pointer",boxShadow:a?C.shadow:"none",transition:"all 0.2s"}),
+    navBtn:   (dis)=>({width:32,height:32,borderRadius:16,border:`1.5px solid ${C.border}`,background:dis?"transparent":C.bg,color:dis?C.border:C.sub,fontSize:18,cursor:dis?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}),
+    iconBtn:  (color,bg)=>({background:bg,color:color,border:"none",borderRadius:8,padding:"5px 10px",fontSize:12,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif",fontWeight:600}),
+    secHead:  {fontWeight:700,fontSize:14,color:C.text,marginBottom:8,paddingLeft:2},
+  };
+
+  const tabTitle={home:"💰 이번달 현황",record:"📝 지출 기록",analysis:"📊 분석",budget:"🎯 예산 관리",goals:"🌱 목표 & 자산"};
+
+  return(
+    <div style={S.app}>
+      {/* 로딩 */}
+      {!loaded&&(
+        <div style={{position:"fixed",inset:0,background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:100,gap:14}}>
+          <div style={{fontFamily:"'DM Serif Display',serif",fontSize:32,color:C.sage}}>💰 가계부</div>
+          <div style={{fontSize:13,color:C.sub}}>데이터 불러오는 중...</div>
+          <div style={{width:40,height:40,border:`3px solid ${C.border}`,borderTop:`3px solid ${C.sage}`,borderRadius:20,animation:"spin 0.8s linear infinite"}}/>
+        </div>
+      )}
+
+      {/* HEADER */}
+      <div style={S.header}>
+        <div style={{...S.row,marginBottom:8}}>
+          <div style={{fontFamily:"'Noto Sans KR',sans-serif",fontSize:19,fontWeight:700,color:C.text}}>{tabTitle[tab]}</div>
+          <div style={{display:"flex",alignItems:"center",gap:8}}>
+            {saveMsg&&<span style={{fontSize:10,color:C.sage,fontWeight:700,background:C.sageLight,padding:"2px 8px",borderRadius:10,animation:"fadeIn 0.3s ease"}}>{saveMsg} 저장됨</span>}
+            {tab==="record"&&<button onClick={()=>setCalendarView(v=>!v)} style={{background:calendarView?C.sageLight:C.bg,border:`1.5px solid ${C.border}`,borderRadius:10,padding:"6px 11px",fontSize:12,cursor:"pointer",color:calendarView?C.sage:C.sub,fontFamily:"'Noto Sans KR',sans-serif"}}>{calendarView?"📋 목록":"📅 달력"}</button>}
+          </div>
+        </div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",background:C.bg,borderRadius:14,padding:"8px 12px"}}>
+          <button style={S.navBtn(currentMonth===0)} onClick={()=>goMonth(-1)} disabled={currentMonth===0}>‹</button>
+          <button onClick={()=>setShowPicker(true)} style={{background:"none",border:"none",cursor:"pointer",display:"flex",alignItems:"center",gap:6}}>
+            <span style={{fontSize:20,color:C.text}}>
+              <span style={{fontFamily:"'DM Serif Display',serif"}}>{YYYY}</span>
+              <span style={{fontFamily:"'Noto Sans KR',sans-serif",fontWeight:500}}>년 </span>
+              <span style={{fontFamily:"'DM Serif Display',serif"}}>{currentMonth+1}</span>
+              <span style={{fontFamily:"'Noto Sans KR',sans-serif",fontWeight:500}}>월</span>
+            </span>
+            {isCurrentMonth&&<span style={{fontSize:9,color:"#fff",background:C.sage,fontWeight:700,padding:"2px 6px",borderRadius:10}}>이번달</span>}
+            <span style={{fontSize:11,color:C.sub}}>▾</span>
+          </button>
+          <button style={S.navBtn(currentMonth===11)} onClick={()=>goMonth(1)} disabled={currentMonth===11}>›</button>
+        </div>
+      </div>
+
+      {/* 월 선택 팝업 */}
+      {showPicker&&(
+        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.25)",zIndex:30,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={()=>setShowPicker(false)}>
+          <div style={{background:C.card,borderRadius:20,padding:"20px 18px",width:300,boxShadow:"0 8px 32px rgba(0,0,0,0.15)"}} onClick={e=>e.stopPropagation()}>
+            <div style={{fontWeight:700,fontSize:15,color:C.text,marginBottom:14,textAlign:"center"}}>{YYYY}년 월 선택</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}}>
+              {MONTH_NAMES.map((mn,i)=>{const isFuture=i>today.getMonth(),isActive=i===currentMonth;return(<button key={i} disabled={isFuture} style={{padding:"10px 0",borderRadius:12,border:"none",background:isActive?C.sage:isFuture?"transparent":C.bg,color:isActive?"#fff":isFuture?C.border:C.text,fontFamily:"'Noto Sans KR',sans-serif",fontSize:13,fontWeight:isActive?700:400,cursor:isFuture?"default":"pointer"}} onClick={()=>{if(!isFuture){setCurrentMonth(i);setShowPicker(false);}}}>{mn}</button>);})}
+            </div>
+            <button onClick={()=>setShowPicker(false)} style={{...S.btn(C.sub,C.bg),marginTop:14,fontSize:13}}>닫기</button>
+          </div>
+        </div>
+      )}
+
+      <div style={S.body}>
+
+        {/* ── HOME ── */}
+        {tab==="home"&&(<>
+          <div style={{...S.card,background:`linear-gradient(135deg,${C.sage},#3d6b55)`,color:"#fff"}}>
+            <div style={{fontSize:12,opacity:0.8,marginBottom:6,fontWeight:500}}>{MONTH_NAMES[currentMonth]} 잔액</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:"#fff",marginBottom:16}}>{fmt(balance)}원</div>
+            <div style={{display:"flex",gap:20}}>
+              <div><div style={{fontSize:11,opacity:0.75,marginBottom:2}}>수입</div><div style={{fontSize:16,fontWeight:700}}>+{fmt(totalIncome)}원</div></div>
+              <div style={{width:1,background:"rgba(255,255,255,0.25)"}}/>
+              <div><div style={{fontSize:11,opacity:0.75,marginBottom:2}}>지출</div><div style={{fontSize:16,fontWeight:700}}>-{fmt(totalExpense)}원</div></div>
+              <div style={{marginLeft:"auto",textAlign:"right"}}><div style={{fontSize:11,opacity:0.75,marginBottom:2}}>저축률</div><div style={{fontSize:20,fontWeight:700}}>{savingRate}%</div></div>
+            </div>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
+            <div style={S.card}><div style={S.label}>정기지출</div><div style={{fontSize:20,fontFamily:"'DM Serif Display',serif",color:C.terracotta}}>{fmt(monthTxns.filter(t=>t.isRecurring&&t.type==="expense").reduce((s,t)=>s+t.amount,0))}원</div><div style={{fontSize:11,color:C.sub,marginTop:2}}>자동 {monthTxns.filter(t=>t.isRecurring).length}건</div></div>
+            <div style={S.card}><div style={S.label}>총 지출 건수</div><div style={{fontSize:20,fontFamily:"'DM Serif Display',serif",color:C.text}}>{monthTxns.filter(t=>t.type==="expense").length}건</div><div style={{fontSize:11,color:C.sub,marginTop:2}}>수입 {monthTxns.filter(t=>t.type==="income").length}건</div></div>
+          </div>
+          <div style={S.card}>
+            <div style={{fontWeight:600,fontSize:14,marginBottom:12}}>카테고리별 지출</div>
+            {pieData.length>0?(<ResponsiveContainer width="100%" height={170}><PieChart><Pie data={pieData} cx="50%" cy="50%" innerRadius={45} outerRadius={75} paddingAngle={3} dataKey="value">{pieData.map((d,i)=><Cell key={i} fill={catMap[d.name]?.color||"#ccc"}/>)}</Pie><Tooltip formatter={(v)=>`${fmt(v)}원`}/></PieChart></ResponsiveContainer>)
+            :<div style={{color:C.sub,textAlign:"center",padding:"20px 0",fontSize:13}}>이번달 지출 내역이 없어요</div>}
+            <div style={{display:"flex",flexWrap:"wrap",gap:"6px 12px",marginTop:6}}>{pieData.map((d,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:8,height:8,borderRadius:4,background:catMap[d.name]?.color||"#ccc"}}/><span style={{fontSize:11,color:C.sub}}>{d.name}</span></div>))}</div>
+          </div>
+          <div style={S.card}>
+            <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>최근 거래</div>
+            {[...visibleTxns].reverse().slice(0,5).map(t=>(<div key={t.id} style={S.txnItem}><div style={{...S.catIcon(t.category),background:t.type==="income"?C.sageLight:(catMap[t.category]?.color||"#aaa")+"22"}}>{txnIcon(t,catMap)}</div><div style={{flex:1}}><div style={{fontSize:13,fontWeight:500,color:C.text}}>{t.desc}</div><div style={{fontSize:11,color:C.sub}}>{fmtDate(t.date)} · {t.category}</div></div><div style={{fontSize:14,fontWeight:700,color:t.type==="income"?C.sage:C.terracotta}}>{t.type==="income"?"+":"-"}{fmt(t.amount)}원</div></div>))}
+            {visibleTxns.length===0&&<div style={{color:C.sub,textAlign:"center",padding:"16px 0",fontSize:13}}>기록이 없어요</div>}
+          </div>
+        </>)}
+
+        {/* ── RECORD ── */}
+        {tab==="record"&&!calendarView&&(<>
+          <div style={S.card}><div style={S.row}><div style={{fontWeight:600,fontSize:14}}>{MONTH_NAMES[currentMonth]} 거래 ({visibleTxns.length}건)</div><div style={{fontSize:13,color:C.sage,fontWeight:600}}>-{fmt(totalExpense)}원</div></div></div>
+          {[...visibleTxns].reverse().map(t=>(
+            <div key={t.id} style={{...S.card,padding:"14px 16px"}}>
+              <div style={{display:"flex",alignItems:"center",gap:12}}>
+                <div style={{...S.catIcon(t.category),background:t.type==="income"?C.sageLight:(catMap[t.category]?.color||"#aaa")+"22"}}>{txnIcon(t,catMap)}</div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={S.row}>
+                    <div style={{fontSize:13,fontWeight:600,color:C.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:160}}>{t.desc}</div>
+                    <div style={{fontSize:14,fontWeight:700,color:t.type==="income"?C.sage:C.terracotta,flexShrink:0}}>{t.type==="income"?"+":"-"}{fmt(t.amount)}원</div>
+                  </div>
+                  <div style={{...S.row,marginTop:5}}>
+                    <div style={{display:"flex",gap:5}}>
+                      <span style={{...S.pill(C.sub,C.bg),fontSize:10}}>{t.category}</span>
+                      {t.isRecurring&&<span style={{...S.pill(C.amber,C.amberLight),fontSize:10}}>🔄 정기</span>}
+                      {t.isBenefit&&<span style={{...S.pill(C.amber,"#FFF8E7"),fontSize:10}}>🏫 복지비</span>}
+                    </div>
+                    <div style={{display:"flex",alignItems:"center",gap:6,flexShrink:0}}>
+                      <span style={{fontSize:11,color:C.sub}}>{fmtDate(t.date)}</span>
+                      <button onClick={()=>openEditTxn(t)} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,padding:"2px 4px",color:C.sub}}>✏️</button>
+                      <button onClick={()=>setTxns(p=>p.filter(x=>x.id!==t.id))} style={{background:"none",border:"none",cursor:"pointer",color:C.sub,fontSize:13,padding:"2px 4px",fontWeight:700}}>✕</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+          {visibleTxns.length===0&&<div style={{textAlign:"center",padding:"40px 0",color:C.sub}}><div style={{fontSize:32,marginBottom:8}}>📭</div><div style={{fontSize:14}}>기록이 없어요</div></div>}
+        </>)}
+        {tab==="record"&&calendarView&&(
+          <div style={S.card}>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:2,marginBottom:8}}>{["일","월","화","수","목","금","토"].map(d=>(<div key={d} style={{textAlign:"center",fontSize:11,color:C.sub,fontWeight:600,padding:"4px 0"}}>{d}</div>))}</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:3}}>
+              {calDays.map((day,i)=>{
+                if(!day) return <div key={`e${i}`}/>;
+                const isToday=isCurrentMonth&&day.day===today.getDate();
+                const isSelected=selectedDay?.date===day.date;
+                const dayExp=day.txns.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+                const dayInc=day.txns.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+                const hasTxn=day.txns.length>0;
+                return(<div key={day.date} onClick={()=>hasTxn&&setSelectedDay(day)}
+                  style={{borderRadius:8,padding:"5px 2px",cursor:hasTxn?"pointer":"default",
+                    background:isSelected?C.sage:isToday?C.sageLight:"transparent",
+                    border:isSelected?`1.5px solid ${C.sage}`:isToday?`1.5px solid ${C.sage}`:"1.5px solid transparent",
+                    textAlign:"center",minHeight:52,transition:"background 0.15s"}}>
+                  <div style={{fontSize:12,fontWeight:(isToday||isSelected)?700:400,color:isSelected?"#fff":isToday?C.sage:C.text,marginBottom:2}}>{day.day}</div>
+                  {dayExp>0&&<div style={{fontSize:9,color:isSelected?"#ffe0d0":C.terracotta,fontWeight:600}}>{(dayExp/10000).toFixed(1)}만</div>}
+                  {dayInc>0&&<div style={{fontSize:9,color:isSelected?"#c8fae4":C.sage,fontWeight:600}}>+{(dayInc/10000).toFixed(1)}만</div>}
+                  {hasTxn&&<div style={{width:4,height:4,borderRadius:2,background:isSelected?"#fff":C.sage,margin:"2px auto 0"}}/>}
+                </div>);
+              })}
+            </div>
+            {/* 월간 요약 */}
+            <div style={{marginTop:14,paddingTop:12,borderTop:`1px solid ${C.border}`,display:"flex",gap:16,justifyContent:"center"}}>
+              <div style={{textAlign:"center"}}><div style={{fontSize:11,color:C.sub}}>총 지출</div><div style={{fontSize:15,fontWeight:700,color:C.terracotta}}>-{fmt(totalExpense)}원</div></div>
+              <div style={{width:1,background:C.border}}/>
+              <div style={{textAlign:"center"}}><div style={{fontSize:11,color:C.sub}}>총 수입</div><div style={{fontSize:15,fontWeight:700,color:C.sage}}>+{fmt(totalIncome)}원</div></div>
+              <div style={{width:1,background:C.border}}/>
+              <div style={{textAlign:"center"}}><div style={{fontSize:11,color:C.sub}}>잔액</div><div style={{fontSize:15,fontWeight:700,color:C.text}}>{fmt(balance)}원</div></div>
+            </div>
+          </div>
+        )}
+
+        {/* ── 날짜 상세 시트 ── */}
+        {selectedDay!==null&&(
+          <div style={S.overlay} onClick={()=>setSelectedDay(null)}>
+            <div style={S.sheet} onClick={e=>e.stopPropagation()}>
+              <div style={{...S.row,marginBottom:4}}>
+                <div>
+                  <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.text}}>
+                    {new Date(selectedDay.date).getMonth()+1}월 {new Date(selectedDay.date).getDate()}일
+                    <span style={{fontSize:12,color:C.sub,marginLeft:8,fontFamily:"'Noto Sans KR',sans-serif"}}>
+                      {["일","월","화","수","목","금","토"][new Date(selectedDay.date).getDay()]}요일
+                    </span>
+                  </div>
+                  <div style={{display:"flex",gap:12,marginTop:4}}>
+                    {selectedDay.txns.filter(t=>t.type==="expense").length>0&&<span style={{fontSize:12,color:C.terracotta,fontWeight:600}}>지출 -{fmt(selectedDay.txns.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0))}원</span>}
+                    {selectedDay.txns.filter(t=>t.type==="income").length>0&&<span style={{fontSize:12,color:C.sage,fontWeight:600}}>수입 +{fmt(selectedDay.txns.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0))}원</span>}
+                  </div>
+                </div>
+                <button onClick={()=>setSelectedDay(null)} style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:C.sub,padding:4}}>✕</button>
+              </div>
+              <div style={{borderTop:`1px solid ${C.border}`,marginTop:12,paddingTop:4}}>
+                {selectedDay.txns.map(t=>(
+                  <div key={t.id} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:`1px solid ${C.border}`}}>
+                    <div style={{width:38,height:38,borderRadius:12,background:t.type==="income"?C.sageLight:(catMap[t.category]?.color||"#aaa")+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>
+                      {txnIcon(t,catMap)}
+                    </div>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:13,fontWeight:600,color:C.text}}>{t.desc}</div>
+                      <div style={{display:"flex",gap:5,marginTop:3}}>
+                        <span style={{...S.pill(C.sub,C.bg),fontSize:10}}>{t.category}</span>
+                        {t.isRecurring&&<span style={{...S.pill(C.amber,C.amberLight),fontSize:10}}>🔄 정기</span>}
+                        {t.isBenefit&&<span style={{...S.pill(C.amber,"#FFF8E7"),fontSize:10}}>🏫 복지비</span>}
+                      </div>
+                    </div>
+                    <div style={{fontSize:15,fontWeight:700,color:t.type==="income"?C.sage:C.terracotta,flexShrink:0}}>
+                      {t.type==="income"?"+":"-"}{fmt(t.amount)}원
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button onClick={()=>setSelectedDay(null)} style={{...S.btn(C.sub,C.bg),marginTop:16,fontSize:13}}>닫기</button>
+            </div>
+          </div>
+        )}
+
+        {/* ── ANALYSIS ── */}
+        {tab==="analysis"&&(<>
+          {/* ① 월별 수입·지출 추이 */}
+          <div style={S.card}>
+            <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>📈 월별 수입·지출 추이</div>
+            <div style={{fontSize:11,color:C.sub,marginBottom:12}}>{YYYY}년 전체</div>
+            <ResponsiveContainer width="100%" height={180}>
+              <BarChart data={monthlyData} margin={{left:0,right:0,top:4,bottom:0}} barCategoryGap="30%">
+                <XAxis dataKey="name" tick={{fontSize:10,fill:C.sub}} axisLine={false} tickLine={false}/>
+                <YAxis hide/>
+                <Tooltip formatter={(v)=>`${fmt(v)}원`} contentStyle={{fontSize:11}}/>
+                <Bar dataKey="수입" fill={C.sage} radius={[4,4,0,0]} barSize={10}/>
+                <Bar dataKey="지출" fill={C.terracotta} radius={[4,4,0,0]} barSize={10}/>
+              </BarChart>
+            </ResponsiveContainer>
+            <div style={{display:"flex",gap:16,marginTop:6,justifyContent:"center"}}>
+              <div style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:10,height:10,borderRadius:3,background:C.sage}}/><span style={{fontSize:11,color:C.sub}}>수입</span></div>
+              <div style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:10,height:10,borderRadius:3,background:C.terracotta}}/><span style={{fontSize:11,color:C.sub}}>지출</span></div>
+            </div>
+          </div>
+
+          {/* ③ 정기 vs 변동 지출 */}
+          <div style={S.card}>
+            <div style={{fontWeight:600,fontSize:14,marginBottom:12}}>🔄 정기 vs 변동 지출</div>
+            <div style={{display:"flex",gap:10,marginBottom:14}}>
+              <div style={{flex:1,background:C.terracottaLight,borderRadius:12,padding:"14px 16px",borderLeft:`3px solid ${C.terracotta}`}}>
+                <div style={{fontSize:11,color:C.terracotta,fontWeight:600,marginBottom:4}}>🔄 정기 지출</div>
+                <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.terracotta}}>{fmt(recurringExp)}원</div>
+                <div style={{fontSize:11,color:C.sub,marginTop:2}}>
+                  {totalExpense>0?`전체의 ${Math.round((recurringExp/totalExpense)*100)}%`:"—"}
+                </div>
+              </div>
+              <div style={{flex:1,background:C.amberLight,borderRadius:12,padding:"14px 16px",borderLeft:`3px solid ${C.amber}`}}>
+                <div style={{fontSize:11,color:C.amber,fontWeight:600,marginBottom:4}}>📊 변동 지출</div>
+                <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.amber}}>{fmt(variableExp)}원</div>
+                <div style={{fontSize:11,color:C.sub,marginTop:2}}>
+                  {totalExpense>0?`전체의 ${Math.round((variableExp/totalExpense)*100)}%`:"—"}
+                </div>
+              </div>
+            </div>
+            {totalExpense>0&&(
+              <div style={{height:10,borderRadius:10,background:C.amberLight,overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${Math.round((recurringExp/totalExpense)*100)}%`,background:C.terracotta,borderRadius:10,transition:"width 0.4s ease"}}/>
+              </div>
+            )}
+          </div>
+
+          {/* ④ 예산 대비 지출 (기존 유지) */}
+          {/* ④ 예산 대비 지출 - 레이더 차트 */}
+          <div style={S.card}>
+            <div style={{fontWeight:600,fontSize:14,marginBottom:4}}>🕸️ 예산 대비 지출</div>
+            <div style={{fontSize:11,color:C.sub,marginBottom:8}}>거미줄 안쪽(초록)이 지출, 바깥(파랑)이 예산</div>
+            {barData.length===0
+              ? <div style={{color:C.sub,textAlign:"center",padding:"24px 0",fontSize:13}}>예산을 설정하면 보여요</div>
+              : <ResponsiveContainer width="100%" height={240}>
+                  <RadarChart data={barData.map(d=>({
+                    name:d.name,
+                    예산:100,
+                    지출:d.예산>0?Math.min(Math.round((d.지출/d.예산)*100),150):0
+                  }))}>
+                    <PolarGrid stroke={C.border}/>
+                    <PolarAngleAxis dataKey="name" tick={{fontSize:11,fill:C.sub}}/>
+                    <PolarRadiusAxis angle={90} domain={[0,150]} tick={false} axisLine={false}/>
+                    <Radar name="예산" dataKey="예산" stroke="#B5D4F4" fill="#B5D4F4" fillOpacity={0.25}/>
+                    <Radar name="지출" dataKey="지출" stroke={C.sage} fill={C.sage} fillOpacity={0.45}/>
+                    <Tooltip formatter={(v,name)=>name==="예산"?"100%":`${v}%`} contentStyle={{fontSize:11}}/>
+                  </RadarChart>
+                </ResponsiveContainer>
+            }
+            <div style={{display:"flex",gap:16,justifyContent:"center",marginTop:4}}>
+              <div style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:10,height:10,borderRadius:3,background:"#B5D4F4"}}/><span style={{fontSize:11,color:C.sub}}>예산 (100%)</span></div>
+              <div style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:10,height:10,borderRadius:3,background:C.sage}}/><span style={{fontSize:11,color:C.sub}}>지출 (소진율)</span></div>
+            </div>
+            {/* 초과 항목 표시 */}
+            {barData.filter(d=>d.예산>0&&d.지출>d.예산).length>0&&(
+              <div style={{marginTop:10,paddingTop:10,borderTop:`1px dashed ${C.border}`}}>
+                <div style={{fontSize:11,color:C.terracotta,fontWeight:600,marginBottom:6}}>⚠️ 예산 초과</div>
+                {barData.filter(d=>d.예산>0&&d.지출>d.예산).map(d=>(
+                  <div key={d.name} style={{...S.row,marginBottom:5}}>
+                    <span style={{fontSize:12,color:C.text}}>{cats.find(c=>c.name===d.name)?.icon} {d.name}</span>
+                    <span style={{fontSize:12,fontWeight:700,color:C.terracotta}}>+{fmt(d.지출-d.예산)}원 초과</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* ⑤ 카테고리 상세 (기존 유지) */}
+          <div style={S.card}><div style={{fontWeight:600,fontSize:14,marginBottom:12}}>📋 카테고리 상세</div>{cats.map(c=>{const spent=catExpenses[c.id]||0;const budget=budgets[c.id]||0;const pct=budget>0?(spent/budget)*100:0;const over=pct>100;return(<div key={c.id} style={{marginBottom:14}}><div style={{...S.row,marginBottom:5}}><div style={{display:"flex",alignItems:"center",gap:6}}><span style={{fontSize:15}}>{c.icon}</span><span style={{fontSize:13,fontWeight:500}}>{c.name}</span></div><div><span style={{fontSize:13,fontWeight:600,color:over?C.terracotta:C.text}}>{fmt(spent)}원</span>{budget>0&&<span style={{fontSize:11,color:C.sub}}> / {fmt(budget)}원</span>}</div></div>{budget>0&&<div style={S.prog()}><div style={S.progFill(pct,over?C.terracotta:c.color)}/></div>}</div>);})}</div>
+        </>)}
+
+        {/* ── BUDGET ── */}
+        {tab==="budget"&&(<>
+          <div style={{...S.card,background:C.sageLight,borderLeft:`3px solid ${C.sage}`}}>
+            <div style={S.row}>
+              <div><div style={{fontSize:13,color:C.sage,fontWeight:600}}>총 예산</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:26,color:C.text,marginTop:2}}>{fmt(Object.values(budgets).reduce((a,b)=>a+b,0))}원</div></div>
+              <div style={{textAlign:"right"}}><div style={{fontSize:12,color:C.sub}}>이번달 지출</div><div style={{fontSize:18,fontWeight:700,color:C.terracotta,marginTop:2}}>{fmt(totalExpense)}원</div></div>
+            </div>
+          </div>
+          <div style={{...S.row,marginBottom:10,paddingLeft:2}}>
+            <div style={S.secHead}>카테고리별 예산</div>
+            <button onClick={openAddCat} style={{background:C.sage,color:"#fff",border:"none",borderRadius:10,padding:"6px 14px",fontSize:12,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif",fontWeight:700}}>+ 카테고리 추가</button>
+          </div>
+          {cats.map(c=>{
+            const spent=catExpenses[c.id]||0,budget=budgets[c.id]||0,pct=budget>0?(spent/budget)*100:0,over=pct>100;
+            return(
+              <div key={c.id} style={{...S.card,padding:"14px 16px"}}>
+                <div style={{...S.row,marginBottom:budget>0?10:0}}>
+                  <div style={{display:"flex",alignItems:"center",gap:10,flex:1,minWidth:0}}>
+                    <div style={{width:40,height:40,borderRadius:12,background:c.color+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{c.icon}</div>
+                    <div><div style={{fontSize:14,fontWeight:700,color:C.text}}>{c.name}</div><div style={{fontSize:11,color:over?C.terracotta:C.sub,marginTop:1}}>{budget>0?`${fmt(spent)}원 / ${fmt(budget)}원`:"예산 미설정"}</div></div>
+                  </div>
+                  <div style={{display:"flex",alignItems:"center",gap:6,flexShrink:0}}>
+                    {budget>0&&<div style={{...S.pill(over?C.terracotta:C.sage,over?C.terracottaLight:C.sageLight)}}>{Math.round(pct)}%</div>}
+                    <button onClick={()=>openEditCat(c)} style={S.iconBtn(C.sub,C.bg)}>✏️</button>
+                    <button onClick={()=>setConfirmDel({type:"cat",id:c.id,name:c.name})} style={S.iconBtn(C.terracotta,C.terracottaLight)}>🗑</button>
+                  </div>
+                </div>
+                {budget>0&&(<>
+                  <div style={S.prog()}><div style={S.progFill(pct,over?C.terracotta:c.color)}/></div>
+                  <div style={{...S.row,marginTop:6}}><span style={{fontSize:11,color:C.sub}}>이번달 지출 {fmt(spent)}원</span><span style={{fontSize:11,color:over?C.terracotta:C.sage,fontWeight:over?700:400}}>{over?`${fmt(spent-budget)}원 초과 ⚠️`:`${fmt(budget-spent)}원 남음`}</span></div>
+                </>)}
+              </div>
+            );
+          })}
+          {cats.length===0&&<div style={{...S.card,textAlign:"center",color:C.sub,fontSize:13,padding:"32px 0"}}>카테고리가 없어요. 추가해보세요!</div>}
+        </>)}
+
+        {/* ── GOALS ── */}
+        {tab==="goals"&&(<>
+          {/* 복지비 카드 */}
+          <div style={{...S.card,borderLeft:`4px solid ${C.amber}`,background:"#FFFDF5",marginBottom:16}}>
+            {/* 헤더 */}
+            <div style={{...S.row,marginBottom:10}}>
+              <div style={{fontSize:14,fontWeight:700,color:C.text}}>🏫 교육청 복지비</div>
+              <div style={{display:"flex",gap:6,alignItems:"center"}}>
+                {welfareEdit
+                  ? <>
+                      <input style={{...S.input,width:100,padding:"5px 10px",fontSize:13,textAlign:"right"}} type="number" value={welfareTmp} onChange={e=>setWelfareTmp(e.target.value)}/>
+                      <span style={{fontSize:12,color:C.sub}}>원</span>
+                      <button onClick={()=>{if(welfareTmp)setWelfareTotal(Number(welfareTmp));setWelfareEdit(false);}} style={S.iconBtn("#fff",C.amber)}>저장</button>
+                      <button onClick={()=>setWelfareEdit(false)} style={S.iconBtn(C.sub,C.bg)}>취소</button>
+                    </>
+                  : <button onClick={()=>{setWelfareTmp(welfareTotal);setWelfareEdit(true);}} style={S.iconBtn(C.amber,"#FFF8E7")}>✏️ 지급액</button>
+                }
+              </div>
+            </div>
+            {/* 금액 요약 */}
+            <div style={{display:"flex",gap:20,marginBottom:10}}>
+              <div><div style={{fontSize:11,color:C.sub}}>지급액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.amber}}>{fmt(welfareTotal)}원</div></div>
+              <div><div style={{fontSize:11,color:C.sub}}>사용액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.terracotta}}>{fmt(welfareUsed)}원</div></div>
+              <div style={{marginLeft:"auto",textAlign:"right"}}><div style={{fontSize:11,color:C.sub}}>잔액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.sage}}>{fmt(Math.max(0,welfareTotal-welfareUsed))}원</div></div>
+            </div>
+            {/* 진행바 */}
+            <div style={{height:8,borderRadius:8,background:C.border,overflow:"hidden",marginBottom:6}}>
+              <div style={{height:"100%",width:`${Math.min((welfareUsed/welfareTotal)*100,100)}%`,background:welfareUsed>welfareTotal?C.terracotta:C.amber,borderRadius:8,transition:"width 0.4s ease"}}/>
+            </div>
+            <div style={{...S.row,marginBottom:12}}>
+              <span style={{fontSize:11,color:C.sub}}>사용 {Math.round((welfareUsed/welfareTotal)*100)||0}%</span>
+              <span style={{fontSize:11,color:welfareUsed>welfareTotal?C.terracotta:C.sage,fontWeight:600}}>{welfareUsed>welfareTotal?`${fmt(welfareUsed-welfareTotal)}원 초과 ⚠️`:`${fmt(Math.max(0,welfareTotal-welfareUsed))}원 남음`}</span>
+            </div>
+            {/* 버튼 2개 */}
+            <div style={{display:"flex",gap:8}}>
+              <button onClick={()=>{setWelfareForm({amount:"",desc:"",category:"식비",date:`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`});setWelfareAdd(true);}}
+                style={{...S.btn("#fff",C.amber),flex:1,padding:"10px 0",fontSize:13}}>+ 사용 기록</button>
+              <button onClick={()=>setWelfareSheet(true)}
+                style={{...S.btn(C.terracotta,C.terracottaLight),flex:1,padding:"10px 0",fontSize:13}}>📋 내역 {txns.filter(t=>t.isBenefit).length}건</button>
+            </div>
+          </div>
+
+          {/* ── 복지비 사용 추가 시트 ── */}
+          {welfareAdd&&(
+            <div style={S.overlay} onClick={()=>setWelfareAdd(false)}>
+              <div style={S.sheet} onClick={e=>e.stopPropagation()}>
+                <div style={{...S.row,marginBottom:4}}>
+                  <div style={{fontWeight:700,fontSize:16}}>🏫 복지비 사용 기록</div>
+                  <button onClick={()=>{setWelfareAdd(false);setWelfareCatEdit(true);}} style={S.iconBtn(C.amber,"#FFF8E7")}>⚙️ 카테고리</button>
+                </div>
+                <div style={{fontSize:12,color:C.sub,marginBottom:16}}>오늘 사용한 복지비를 입력해 주세요</div>
+                <Field label="금액" type="number" placeholder="0" value={welfareForm.amount} onChange={v=>setWelfareForm(p=>({...p,amount:v}))} unit="원"/>
+                <Field label="내용" placeholder="예: 평창 한우탕" value={welfareForm.desc} onChange={v=>setWelfareForm(p=>({...p,desc:v}))}/>
+                <div style={{marginBottom:12}}>
+                  <div style={{...S.label,marginBottom:8}}>카테고리</div>
+                  <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+                    {welfareCats.map(c=>(
+                      <button key={c.id} onClick={()=>setWelfareForm(p=>({...p,category:c.id}))}
+                        style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,padding:"10px 12px",borderRadius:12,
+                          border:`2px solid ${welfareForm.category===c.id?c.color:C.border}`,
+                          background:welfareForm.category===c.id?c.color+"22":C.bg,
+                          cursor:"pointer",minWidth:56}}>
+                        <span style={{fontSize:22}}>{c.icon}</span>
+                        <span style={{fontSize:10,color:welfareForm.category===c.id?c.color:C.sub,fontWeight:welfareForm.category===c.id?700:400,fontFamily:"'Noto Sans KR',sans-serif"}}>{c.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <Field label="날짜" type="date" value={welfareForm.date} onChange={v=>setWelfareForm(p=>({...p,date:v}))}/>
+                <div style={{display:"flex",gap:10,marginTop:4}}>
+                  <button onClick={()=>setWelfareAdd(false)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button>
+                  <button onClick={()=>{
+                    if(!welfareForm.amount||!welfareForm.desc) return;
+                    const wCat=welfareCats.find(c=>c.id===welfareForm.category)||welfareCats[0];
+                    setTxns(p=>[...p,{id:Date.now(),type:"expense",amount:Number(welfareForm.amount),category:wCat.name,desc:welfareForm.desc,date:welfareForm.date,isRecurring:false,isBenefit:true,welfareCatId:welfareForm.category}]);
+                    setWelfareAdd(false);
+                  }} style={{...S.btn("#fff",C.amber),flex:2}}>저장하기</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ── 복지비 카테고리 관리 시트 ── */}
+          {welfareCatEdit&&(
+            <div style={S.overlay} onClick={()=>setWelfareCatEdit(false)}>
+              <div style={S.sheet} onClick={e=>e.stopPropagation()}>
+                <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>⚙️ 복지비 카테고리 관리</div>
+                <div style={{fontSize:12,color:C.sub,marginBottom:14}}>복지비 전용 카테고리를 추가·삭제할 수 있어요</div>
+                {/* 현재 카테고리 목록 */}
+                <div style={{marginBottom:16}}>
+                  {welfareCats.map(c=>(
+                    <div key={c.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:C.bg,borderRadius:12,marginBottom:8}}>
+                      <div style={{width:36,height:36,borderRadius:10,background:c.color+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{c.icon}</div>
+                      <div style={{fontSize:14,fontWeight:600,color:C.text,flex:1}}>{c.name}</div>
+                      <button onClick={()=>setWelfareCats(p=>p.filter(x=>x.id!==c.id))}
+                        style={S.iconBtn(C.terracotta,C.terracottaLight)}>🗑 삭제</button>
+                    </div>
+                  ))}
+                </div>
+                {/* 새 카테고리 추가 */}
+                <div style={{background:C.bg,borderRadius:14,padding:"14px 16px",marginBottom:14}}>
+                  <div style={{fontSize:12,color:C.sub,fontWeight:600,marginBottom:10}}>새 카테고리 추가</div>
+                  <Field label="이름" placeholder="예: 간식, 교통, 용품" value={welfareCatForm.name} onChange={v=>setWelfareCatForm(p=>({...p,name:v}))}/>
+                  {/* 아이콘 선택 */}
+                  <div style={{marginBottom:10}}>
+                    <div style={{fontSize:11,color:C.sub,fontWeight:500,textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:6}}>아이콘</div>
+                    <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+                      {PRESET_ICONS.map(ic=>(
+                        <button key={ic} onClick={()=>setWelfareCatForm(p=>({...p,icon:ic}))}
+                          style={{width:38,height:38,borderRadius:10,border:`2px solid ${welfareCatForm.icon===ic?C.amber:C.border}`,background:welfareCatForm.icon===ic?"#FFF8E7":C.card,fontSize:19,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>
+                          {ic}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {/* 색상 선택 */}
+                  <div style={{marginBottom:12}}>
+                    <div style={{fontSize:11,color:C.sub,fontWeight:500,textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:6}}>색상</div>
+                    <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
+                      {PRESET_COLORS.map(col=>(
+                        <button key={col} onClick={()=>setWelfareCatForm(p=>({...p,color:col}))}
+                          style={{width:26,height:26,borderRadius:13,background:col,border:`3px solid ${welfareCatForm.color===col?"#1C1917":"transparent"}`,cursor:"pointer",boxShadow:welfareCatForm.color===col?"0 0 0 2px #fff inset":"none"}}/>
+                      ))}
+                    </div>
+                  </div>
+                  <button onClick={()=>{
+                    if(!welfareCatForm.name.trim()) return;
+                    setWelfareCats(p=>[...p,{id:"w"+Date.now(),name:welfareCatForm.name.trim(),icon:welfareCatForm.icon,color:welfareCatForm.color}]);
+                    setWelfareCatForm({name:"",icon:"🍚",color:"#E8956D"});
+                  }} style={{...S.btn("#fff",C.amber),fontSize:13}}>+ 추가하기</button>
+                </div>
+                <button onClick={()=>setWelfareCatEdit(false)} style={{...S.btn(C.sub,C.bg),fontSize:13}}>완료</button>
+              </div>
+            </div>
+          )}
+
+          {/* ── 복지비 내역 시트 ── */}
+          {welfareSheet&&(()=>{
+            const wTxns=[...txns.filter(t=>t.isBenefit)].sort((a,b)=>b.date.localeCompare(a.date));
+            const groups={};
+            wTxns.forEach(t=>{const key=t.date.slice(0,7);if(!groups[key])groups[key]=[];groups[key].push(t);});
+            return(
+              <div style={S.overlay} onClick={()=>setWelfareSheet(false)}>
+                <div style={{...S.sheet,maxHeight:"90vh"}} onClick={e=>e.stopPropagation()}>
+                  <div style={{...S.row,marginBottom:4}}>
+                    <div>
+                      <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.text}}>🏫 복지비 사용 내역</div>
+                      <div style={{fontSize:12,color:C.sub,marginTop:2}}>총 {wTxns.length}건 · {fmt(welfareUsed)}원 사용</div>
+                    </div>
+                    <button onClick={()=>setWelfareSheet(false)} style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:C.sub,padding:4}}>✕</button>
+                  </div>
+                  <div style={{display:"flex",gap:0,marginTop:10,marginBottom:14,background:C.bg,borderRadius:12,overflow:"hidden"}}>
+                    <div style={{flex:1,padding:"10px 12px",textAlign:"center"}}><div style={{fontSize:10,color:C.sub}}>지급액</div><div style={{fontSize:16,fontWeight:700,color:C.amber}}>{fmt(welfareTotal)}원</div></div>
+                    <div style={{width:1,background:C.border}}/>
+                    <div style={{flex:1,padding:"10px 12px",textAlign:"center"}}><div style={{fontSize:10,color:C.sub}}>사용액</div><div style={{fontSize:16,fontWeight:700,color:C.terracotta}}>{fmt(welfareUsed)}원</div></div>
+                    <div style={{width:1,background:C.border}}/>
+                    <div style={{flex:1,padding:"10px 12px",textAlign:"center"}}><div style={{fontSize:10,color:C.sub}}>잔액</div><div style={{fontSize:16,fontWeight:700,color:C.sage}}>{fmt(Math.max(0,welfareTotal-welfareUsed))}원</div></div>
+                  </div>
+                  {wTxns.length===0&&<div style={{textAlign:"center",padding:"32px 0",color:C.sub,fontSize:13}}>사용 내역이 없어요<br/>"+ 사용 기록" 버튼으로 추가해보세요</div>}
+                  {Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0])).map(([ym,list])=>{
+                    const [y,m]=ym.split("-");
+                    const monthTotal=list.reduce((s,t)=>s+t.amount,0);
+                    return(
+                      <div key={ym} style={{marginBottom:16}}>
+                        <div style={{...S.row,marginBottom:8,paddingBottom:6,borderBottom:`1px solid ${C.border}`}}>
+                          <div style={{fontSize:13,fontWeight:700,color:C.text}}>{y}년 {m}월</div>
+                          <div style={{fontSize:13,fontWeight:700,color:C.terracotta}}>-{fmt(monthTotal)}원</div>
+                        </div>
+                        {list.map(t=>(
+                          <div key={t.id} style={{display:"flex",alignItems:"center",gap:12,paddingBottom:10,marginBottom:2}}>
+                            <div style={{width:36,height:36,borderRadius:10,background:(welfareCats.find(c=>c.id===t.welfareCatId)?.color||catMap[t.category]?.color||"#aaa")+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,flexShrink:0}}>{welfareCats.find(c=>c.id===t.welfareCatId)?.icon||catMap[t.category]?.icon||"💸"}</div>
+                            <div style={{flex:1,minWidth:0}}>
+                              <div style={{fontSize:13,fontWeight:600,color:C.text}}>{t.desc}</div>
+                              <div style={{display:"flex",gap:6,marginTop:2,alignItems:"center"}}>
+                                <span style={{fontSize:10,color:C.sub}}>{t.date}</span>
+                                <span style={{...S.pill(C.sub,C.bg),fontSize:10}}>{t.category}</span>
+                              </div>
+                            </div>
+                            <div style={{fontSize:14,fontWeight:700,color:C.terracotta,flexShrink:0}}>-{fmt(t.amount)}원</div>
+                            <button onClick={()=>setTxns(p=>p.filter(x=>x.id!==t.id))} style={{background:"none",border:"none",cursor:"pointer",color:C.sub,fontSize:13,padding:"2px 4px",fontWeight:700,flexShrink:0}}>✕</button>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })}
+                  <button onClick={()=>setWelfareSheet(false)} style={{...S.btn(C.sub,C.bg),marginTop:8,fontSize:13}}>닫기</button>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* ── 기타수당 현황 ── */}
+          {(()=>{
+            const allItems=allowances.flatMap(a=>a.items.filter(i=>i.received).map(i=>({...i,aName:a.name,aIcon:a.icon,aColor:a.color})));
+            const grandTotal=allItems.reduce((s,i)=>s+(i.amount||0),0);
+            const totalItems=allowances.reduce((s,a)=>s+a.items.length,0);
+            const receivedTotal=allItems.length;
+            const pct=totalItems>0?(receivedTotal/totalItems)*100:0;
+            return(
+              <div style={{...S.card,borderLeft:`4px solid ${C.amber}`,background:"#FFFDF5",marginBottom:16}}>
+                {/* 헤더 */}
+                <div style={{...S.row,marginBottom:10}}>
+                  <div style={{fontSize:14,fontWeight:700,color:C.text}}>💰 기타수당 현황</div>
+                  <button onClick={()=>setAllowSheet(true)} style={S.iconBtn(C.amber,"#FFF8E7")}>📋 내역 {receivedTotal}건</button>
+                </div>
+                {/* 수당별 미니 배지 */}
+                <div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}}>
+                  {allowances.map(a=>{
+                    const rc=a.items.filter(i=>i.received).length;
+                    return(
+                      <div key={a.id} style={{display:"flex",alignItems:"center",gap:4,padding:"4px 10px",borderRadius:20,background:a.color+"22",border:`1px solid ${a.color}44`}}>
+                        <span style={{fontSize:13}}>{a.icon}</span>
+                        <span style={{fontSize:11,fontWeight:600,color:a.color}}>{a.name}</span>
+                        <span style={{fontSize:10,color:C.sub}}>{rc}/{a.items.length}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                {/* 총계 */}
+                <div style={{display:"flex",gap:20,marginBottom:10}}>
+                  <div><div style={{fontSize:11,color:C.sub}}>총 수령액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.amber}}>{fmt(grandTotal)}원</div></div>
+                  <div style={{marginLeft:"auto",textAlign:"right"}}><div style={{fontSize:11,color:C.sub}}>수령 현황</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.sage}}>{receivedTotal}/{totalItems}회</div></div>
+                </div>
+                {/* 진행바 */}
+                <div style={{height:8,borderRadius:8,background:C.border,overflow:"hidden",marginBottom:6}}>
+                  <div style={{height:"100%",width:`${Math.min(pct,100)}%`,background:C.amber,borderRadius:8,transition:"width 0.4s ease"}}/>
+                </div>
+                <div style={{...S.row,marginBottom:12}}>
+                  <span style={{fontSize:11,color:C.sub}}>수령 {Math.round(pct)}% 완료</span>
+                  <span style={{fontSize:11,color:C.sage,fontWeight:600}}>{totalItems-receivedTotal}회 남음</span>
+                </div>
+                {/* 수령 입력 버튼 */}
+                <button onClick={()=>setAllowAddSheet(true)} style={{...S.btn("#fff",C.amber),width:"100%",padding:"10px 0",fontSize:13}}>+ 수령 입력</button>
+              </div>
+            );
+          })()}
+
+          {/* ── 기타수당 수령 입력/수정 시트 ── */}
+          {allowAddSheet&&(()=>{
+            const isEdit=allowForm.allowId!==null&&allowances.flatMap(a=>a.items).find(i=>i.id===allowForm.itemId)?.received;
+            return(
+            <div style={S.overlay} onClick={()=>setAllowAddSheet(false)}>
+              <div style={S.sheet} onClick={e=>e.stopPropagation()}>
+                <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>{isEdit?"✏️ 수령액 수정":"💰 수령 입력"}</div>
+                <div style={{fontSize:12,color:C.sub,marginBottom:14}}>{isEdit?"금액과 날짜를 수정하세요":"수령한 수당을 선택하고 금액과 날짜를 입력해 주세요"}</div>
+                {/* 수당 항목 선택 (수정 모드에서는 비활성) */}
+                <div style={{marginBottom:14}}>
+                  {allowances.map(a=>a.items.map(item=>{
+                    const isSelected=allowForm.allowId===a.id&&allowForm.itemId===item.id;
+                    const isEditTarget=isEdit&&isSelected;
+                    const disableClick=item.received&&!isEditTarget;
+                    return(
+                    <div key={item.id} onClick={()=>{if(!disableClick)setAllowForm(p=>({...p,allowId:a.id,itemId:item.id}));}}
+                      style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",borderRadius:12,marginBottom:6,
+                        cursor:disableClick?"default":"pointer",
+                        background:isEditTarget?a.color+"33":isSelected?a.color+"22":disableClick?"#F0F0F0":C.bg,
+                        border:`1.5px solid ${isSelected?a.color:disableClick?C.border:C.border}`,
+                        opacity:disableClick?0.45:1}}>
+                      <span style={{fontSize:18}}>{a.icon}</span>
+                      <div style={{flex:1}}>
+                        <div style={{fontSize:13,fontWeight:600,color:C.text}}>{a.name} — {item.month}</div>
+                        {item.received&&!isEditTarget&&<div style={{fontSize:11,color:C.sub}}>이미 수령됨 ({fmt(item.amount)}원)</div>}
+                        {isEditTarget&&<div style={{fontSize:11,color:a.color,fontWeight:600}}>수정 중</div>}
+                      </div>
+                      {isSelected&&<div style={{width:16,height:16,borderRadius:8,background:a.color}}/>}
+                    </div>
+                  )}))}
+                </div>
+                <Field label="수령 금액" type="number" placeholder="0" value={allowForm.amount} onChange={v=>setAllowForm(p=>({...p,amount:v}))} unit="원"/>
+                <Field label="수령 날짜" type="date" value={allowForm.date} onChange={v=>setAllowForm(p=>({...p,date:v}))}/>
+                <div style={{display:"flex",gap:10,marginTop:4}}>
+                  <button onClick={()=>setAllowAddSheet(false)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button>
+                  <button onClick={saveAllowAmt} style={{...S.btn("#fff",C.amber),flex:2}}>{isEdit?"수정 완료":"저장하기"}</button>
+                </div>
+              </div>
+            </div>
+            );
+          })()}
+
+          {/* ── 기타수당 내역 시트 ── */}
+          {allowSheet&&(()=>{
+            const allItems=allowances.flatMap(a=>a.items.filter(i=>i.received).map(i=>({...i,aName:a.name,aIcon:a.icon,aColor:a.color,aId:a.id})))
+              .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+            const grandTotal=allItems.reduce((s,i)=>s+(i.amount||0),0);
+            return(
+              <div style={S.overlay} onClick={()=>setAllowSheet(false)}>
+                <div style={{...S.sheet,maxHeight:"90vh"}} onClick={e=>e.stopPropagation()}>
+                  <div style={{...S.row,marginBottom:4}}>
+                    <div>
+                      <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.text}}>💰 기타수당 내역</div>
+                      <div style={{fontSize:12,color:C.sub,marginTop:2}}>총 {allItems.length}건 · {fmt(grandTotal)}원 수령</div>
+                    </div>
+                    <button onClick={()=>setAllowSheet(false)} style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:C.sub,padding:4}}>✕</button>
+                  </div>
+                  {/* 수당별 소계 */}
+                  <div style={{display:"flex",gap:0,marginTop:10,marginBottom:14,background:C.bg,borderRadius:12,overflow:"hidden"}}>
+                    {allowances.map((a,i)=>{
+                      const sub=a.items.filter(x=>x.received).reduce((s,x)=>s+(x.amount||0),0);
+                      return(
+                        <React.Fragment key={a.id}>
+                          {i>0&&<div style={{width:1,background:C.border}}/>}
+                          <div style={{flex:1,padding:"10px 8px",textAlign:"center"}}>
+                            <div style={{fontSize:14,marginBottom:2}}>{a.icon}</div>
+                            <div style={{fontSize:10,color:C.sub}}>{a.name}</div>
+                            <div style={{fontSize:13,fontWeight:700,color:a.color,marginTop:2}}>{fmt(sub)}원</div>
+                          </div>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                  {allItems.length===0&&<div style={{textAlign:"center",padding:"32px 0",color:C.sub,fontSize:13}}>수령 내역이 없어요<br/>"+ 수령 입력" 버튼으로 추가해보세요</div>}
+                  {/* 내역 목록 */}
+                  {allItems.map(item=>(
+                    <div key={`${item.aId}-${item.id}`} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:`1px solid ${C.border}`}}>
+                      <div style={{width:38,height:38,borderRadius:12,background:item.aColor+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{item.aIcon}</div>
+                      <div style={{flex:1}}>
+                        <div style={{fontSize:13,fontWeight:600,color:C.text}}>{item.aName} — {item.month}</div>
+                        <div style={{fontSize:11,color:C.sub,marginTop:2}}>{item.date||"날짜 없음"}</div>
+                      </div>
+                      <div style={{fontSize:15,fontWeight:700,color:item.aColor}}>+{fmt(item.amount)}원</div>
+                      <button onClick={()=>{setAllowSheet(false);setAllowForm({allowId:item.aId,itemId:item.id,amount:String(item.amount),date:item.date||`${YYYY}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`});setAllowAddSheet(true);}} style={S.iconBtn(C.amber,"#FFF8E7")}>✏️</button>
+                      <button onClick={()=>setAllowances(p=>p.map(a=>a.id===item.aId?{...a,items:a.items.map(it=>it.id===item.id?{...it,received:false,amount:"",date:""}:it)}:a))} style={{background:"none",border:"none",cursor:"pointer",color:C.sub,fontSize:13,padding:"2px 4px",fontWeight:700,flexShrink:0}}>✕</button>
+                    </div>
+                  ))}
+                  {/* 총계 */}
+                  {allItems.length>0&&(
+                    <div style={{...S.row,marginTop:14,paddingTop:12,borderTop:`1px solid ${C.border}`}}>
+                      <span style={{fontSize:13,fontWeight:700,color:C.text}}>총 수령액</span>
+                      <span style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.amber}}>{fmt(grandTotal)}원</span>
+                    </div>
+                  )}
+                  <button onClick={()=>setAllowSheet(false)} style={{...S.btn(C.sub,C.bg),marginTop:12,fontSize:13}}>닫기</button>
+                </div>
+              </div>
+            );
+          })()}
+
+          <div style={{...S.row,marginBottom:8,paddingLeft:2,marginTop:8}}>
+            <div style={S.secHead}>🏦 대출 상환</div>
+            <button onClick={openAddLoan} style={S.iconBtn("#fff",C.terracotta)}>+ 대출 추가</button>
+          </div>
+          {loans.length===0&&<div style={{...S.card,textAlign:"center",color:C.sub,fontSize:13,padding:"24px 0"}}>등록된 대출이 없어요</div>}
+          {loans.map(l=>{const pct=((l.total-l.remaining)/l.total)*100;return(<div key={l.id} style={{...S.card,borderLeft:`4px solid ${C.terracotta}`,padding:"16px 18px",marginBottom:12}}>
+            <div style={{...S.row,marginBottom:10}}><div style={{fontSize:14,fontWeight:700,color:C.text,flex:1}}>{l.name}</div><div style={{display:"flex",gap:6}}><button onClick={()=>openEditLoan(l)} style={S.iconBtn(C.sub,C.bg)}>✏️</button><button onClick={()=>setConfirmDel({type:"loan",id:l.id,name:l.name})} style={S.iconBtn(C.terracotta,C.terracottaLight)}>🗑</button></div></div>
+            <div style={{display:"flex",gap:16,marginBottom:12}}><div style={{flex:1}}><div style={{fontSize:11,color:C.sub,marginBottom:2}}>잔여 원금</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.terracotta}}>{fmt(l.remaining)}원</div></div><div style={{textAlign:"right"}}><div style={{fontSize:11,color:C.sub,marginBottom:2}}>월 상환액</div><div style={{fontSize:16,fontWeight:700}}>{fmt(l.monthly)}원</div><div style={S.pill(C.terracotta,C.terracottaLight)}>금리 {l.rate}%</div></div></div>
+            <div style={S.prog()}><div style={S.progFill(pct,C.terracotta)}/></div>
+            <div style={{...S.row,marginTop:6,marginBottom:10}}><span style={{fontSize:11,color:C.sub}}>상환 {Math.round(pct)}% 완료</span><span style={{fontSize:11,color:C.sub}}>총 {fmt(l.total)}원</span></div>
+            <button onClick={()=>{setPayModal({type:"loan",id:l.id,name:l.name});setPayAmount("");}} style={{...S.btn(C.terracotta,C.terracottaLight),fontSize:13,padding:"9px 0"}}>💳 상환금 입력</button>
+          </div>);})}
+
+          <div style={{...S.row,marginTop:8,marginBottom:8,paddingLeft:2}}>
+            <div style={S.secHead}>📈 투자 현황</div>
+            <button onClick={openAddInv} style={S.iconBtn("#fff",C.blue)}>+ 투자 추가</button>
+          </div>
+          {investments.length>0&&(<div style={{...S.card,background:C.blueLight,borderLeft:`4px solid ${C.blue}`,marginBottom:12}}><div style={S.row}><div><div style={{fontSize:12,color:C.sub}}>총 투자 자산</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:26,color:C.blue}}>{fmt(totalInvested)}원</div></div><div style={{textAlign:"right"}}><div style={{fontSize:12,color:C.sub}}>예상 연간 수익</div><div style={{fontSize:20,fontWeight:700,color:C.sage}}>+{fmt(totalInvReturn)}원</div></div></div></div>)}
+          {investments.length===0&&<div style={{...S.card,textAlign:"center",color:C.sub,fontSize:13,padding:"24px 0"}}>등록된 투자가 없어요</div>}
+          {investments.map(inv=>(<div key={inv.id} style={{...S.card,borderLeft:`4px solid ${C.blue}`,padding:"16px 18px",marginBottom:12}}>
+            <div style={{...S.row,marginBottom:10}}><div style={{fontSize:14,fontWeight:700,color:C.text,flex:1}}>{inv.name}</div><div style={{display:"flex",gap:6}}><button onClick={()=>openEditInv(inv)} style={S.iconBtn(C.sub,C.bg)}>✏️</button><button onClick={()=>setConfirmDel({type:"inv",id:inv.id,name:inv.name})} style={S.iconBtn(C.terracotta,C.terracottaLight)}>🗑</button></div></div>
+            <div style={{...S.row,marginBottom:10}}><div><div style={{fontSize:11,color:C.sub,marginBottom:2}}>투자 금액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:C.text}}>{fmt(inv.amount)}원</div></div><div style={{textAlign:"right"}}><div style={{fontSize:11,color:C.sub,marginBottom:4}}>연 수익률</div><div style={S.pill(C.sage,C.sageLight)}>+{inv.returns}%</div><div style={{fontSize:12,color:C.sage,fontWeight:600,marginTop:4}}>+{fmt(Math.round(inv.amount*(inv.returns/100)))}원/년</div></div></div>
+            <button onClick={()=>{setPayModal({type:"inv",id:inv.id,name:inv.name});setPayAmount("");}} style={{...S.btn(C.blue,C.blueLight),fontSize:13,padding:"9px 0"}}>💰 추가 납입</button>
+          </div>))}
+        </>)}
+      </div>
+
+      {/* FAB */}
+      {(tab==="home"||tab==="record")&&<button style={S.fab} onClick={()=>setShowAdd(true)}>+</button>}
+
+      {/* ── 거래 추가 ── */}
+      {showAdd&&(<div style={S.overlay} onClick={()=>setShowAdd(false)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:16}}>거래 추가</div>
+        <div style={S.toggleRow}><button style={S.toggleBtn(newTxn.type==="expense")} onClick={()=>setNewTxn(p=>({...p,type:"expense"}))}>지출</button><button style={S.toggleBtn(newTxn.type==="income")} onClick={()=>setNewTxn(p=>({...p,type:"income"}))}>수입</button></div>
+        <Field label="금액" type="number" placeholder="0" value={newTxn.amount} onChange={v=>setNewTxn(p=>({...p,amount:v}))} unit="원"/>
+        <Field label="내용" placeholder="예: 마트 장보기" value={newTxn.desc} onChange={v=>setNewTxn(p=>({...p,desc:v}))}/>
+        {newTxn.type==="expense"&&(<div style={{marginBottom:12}}><div style={{...S.label,marginBottom:6}}>카테고리</div><div style={{display:"flex",flexWrap:"wrap",gap:7}}>{cats.map(c=>(<button key={c.id} onClick={()=>setNewTxn(p=>({...p,category:c.id}))} style={{background:newTxn.category===c.id?c.color+"33":C.bg,border:`1.5px solid ${newTxn.category===c.id?c.color:C.border}`,borderRadius:10,padding:"7px 12px",fontSize:12,cursor:"pointer",color:C.text,fontFamily:"'Noto Sans KR',sans-serif"}}>{c.icon} {c.name}</button>))}</div></div>)}
+        <Field label="날짜" type="date" value={newTxn.date} onChange={v=>setNewTxn(p=>({...p,date:v}))}/>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16}}>
+          <div style={{fontSize:13,fontWeight:500}}>🔄 정기 지출로 등록</div>
+          <button onClick={()=>setNewTxn(p=>({...p,isRecurring:!p.isRecurring}))} style={{width:44,height:24,borderRadius:12,border:"none",cursor:"pointer",background:newTxn.isRecurring?C.sage:C.border,position:"relative",transition:"background 0.2s"}}><div style={{width:18,height:18,borderRadius:9,background:"#fff",position:"absolute",top:3,left:newTxn.isRecurring?23:3,transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}}/></button>
+        </div>
+        <div style={{display:"flex",gap:10}}><button onClick={()=>setShowAdd(false)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={addTxn} style={{...S.btn("#fff",C.sage),flex:2}}>저장하기</button></div>
+      </div></div>)}
+
+      {/* ── 거래 수정 ── */}
+      {txnModal!==null&&(<div style={S.overlay} onClick={()=>setTxnModal(null)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>✏️ 거래 수정</div>
+        <div style={{fontSize:12,color:C.sub,marginBottom:16}}>내용을 수정하고 저장하세요</div>
+        <div style={S.toggleRow}><button style={S.toggleBtn(txnForm.type==="expense")} onClick={()=>setTxnForm(p=>({...p,type:"expense"}))}>지출</button><button style={S.toggleBtn(txnForm.type==="income")} onClick={()=>setTxnForm(p=>({...p,type:"income"}))}>수입</button></div>
+        <Field label="금액" type="number" placeholder="0" value={txnForm.amount} onChange={v=>setTxnForm(p=>({...p,amount:v}))} unit="원"/>
+        <Field label="내용" placeholder="예: 마트 장보기" value={txnForm.desc} onChange={v=>setTxnForm(p=>({...p,desc:v}))}/>
+        {txnForm.type==="expense"&&(<div style={{marginBottom:12}}><div style={{...S.label,marginBottom:6}}>카테고리</div><div style={{display:"flex",flexWrap:"wrap",gap:7}}>{cats.map(c=>(<button key={c.id} onClick={()=>setTxnForm(p=>({...p,category:c.id}))} style={{background:txnForm.category===c.id?c.color+"33":C.bg,border:`1.5px solid ${txnForm.category===c.id?c.color:C.border}`,borderRadius:10,padding:"7px 12px",fontSize:12,cursor:"pointer",color:C.text,fontFamily:"'Noto Sans KR',sans-serif"}}>{c.icon} {c.name}</button>))}</div></div>)}
+        <Field label="날짜" type="date" value={txnForm.date} onChange={v=>setTxnForm(p=>({...p,date:v}))}/>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16}}>
+          <div style={{fontSize:13,fontWeight:500}}>🔄 정기 지출로 등록</div>
+          <button onClick={()=>setTxnForm(p=>({...p,isRecurring:!p.isRecurring}))} style={{width:44,height:24,borderRadius:12,border:"none",cursor:"pointer",background:txnForm.isRecurring?C.sage:C.border,position:"relative",transition:"background 0.2s"}}><div style={{width:18,height:18,borderRadius:9,background:"#fff",position:"absolute",top:3,left:txnForm.isRecurring?23:3,transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}}/></button>
+        </div>
+        <div style={{display:"flex",gap:10}}><button onClick={()=>setTxnModal(null)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={saveTxn} style={{...S.btn("#fff",C.sage),flex:2}}>저장하기</button></div>
+      </div></div>)}
+
+      {/* ── 카테고리 추가/수정 ── */}
+      {catModal!==null&&(<div style={S.overlay} onClick={()=>setCatModal(null)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>{catModal==="add"?"➕ 카테고리 추가":"✏️ 카테고리 수정"}</div>
+        <div style={{fontSize:12,color:C.sub,marginBottom:16}}>카테고리 정보를 입력해 주세요</div>
+        <Field label="카테고리 이름" placeholder="예: 외식, 구독, 반려동물" value={catForm.name} onChange={v=>setCatForm(p=>({...p,name:v}))}/>
+        <div style={{marginBottom:12}}><div style={{fontSize:11,color:C.sub,fontWeight:500,letterSpacing:"0.5px",textTransform:"uppercase",marginBottom:8}}>아이콘 선택</div><div style={{display:"flex",flexWrap:"wrap",gap:6}}>{PRESET_ICONS.map(ic=>(<button key={ic} onClick={()=>setCatForm(p=>({...p,icon:ic}))} style={{width:40,height:40,borderRadius:10,border:`2px solid ${catForm.icon===ic?C.sage:C.border}`,background:catForm.icon===ic?C.sageLight:C.bg,fontSize:20,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>{ic}</button>))}</div></div>
+        <div style={{marginBottom:16}}><div style={{fontSize:11,color:C.sub,fontWeight:500,letterSpacing:"0.5px",textTransform:"uppercase",marginBottom:8}}>색상 선택</div><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{PRESET_COLORS.map(col=>(<button key={col} onClick={()=>setCatForm(p=>({...p,color:col}))} style={{width:28,height:28,borderRadius:14,background:col,border:`3px solid ${catForm.color===col?"#1C1917":"transparent"}`,cursor:"pointer",boxShadow:catForm.color===col?"0 0 0 2px #fff inset":"none"}}/>))}</div></div>
+        <Field label="월 예산 (선택)" type="number" placeholder="400000" value={catForm.budget} onChange={v=>setCatForm(p=>({...p,budget:v}))} unit="원"/>
+        <div style={{...S.card,padding:"12px 16px",marginBottom:16,background:C.bg}}><div style={{fontSize:11,color:C.sub,marginBottom:8}}>미리보기</div><div style={{display:"flex",alignItems:"center",gap:10}}><div style={{width:40,height:40,borderRadius:12,background:catForm.color+"33",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20}}>{catForm.icon}</div><div><div style={{fontSize:14,fontWeight:700,color:C.text}}>{catForm.name||"카테고리명"}</div>{catForm.budget&&<div style={{fontSize:11,color:C.sub}}>월 예산 {fmt(catForm.budget)}원</div>}</div><div style={{marginLeft:"auto",width:12,height:12,borderRadius:6,background:catForm.color}}/></div></div>
+        <div style={{display:"flex",gap:10}}><button onClick={()=>setCatModal(null)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={saveCat} style={{...S.btn("#fff",C.sage),flex:2}}>저장하기</button></div>
+      </div></div>)}
+
+      {/* ── 대출 추가/수정 ── */}
+      {loanModal!==null&&(<div style={S.overlay} onClick={()=>setLoanModal(null)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>{loanModal==="add"?"🏦 대출 추가":"🏦 대출 수정"}</div>
+        <div style={{fontSize:12,color:C.sub,marginBottom:16}}>대출 정보를 입력해 주세요</div>
+        <Field label="대출명" placeholder="예: 주택 전세자금 대출" value={loanForm.name} onChange={v=>setLoanForm(p=>({...p,name:v}))}/>
+        <Field label="총 대출금액" type="number" placeholder="30000000" value={loanForm.total} onChange={v=>setLoanForm(p=>({...p,total:v}))} unit="원"/>
+        <Field label="잔여 원금" type="number" placeholder="22000000" value={loanForm.remaining} onChange={v=>setLoanForm(p=>({...p,remaining:v}))} unit="원"/>
+        <Field label="월 상환액" type="number" placeholder="350000" value={loanForm.monthly} onChange={v=>setLoanForm(p=>({...p,monthly:v}))} unit="원"/>
+        <Field label="연 금리" type="number" placeholder="3.5" value={loanForm.rate} onChange={v=>setLoanForm(p=>({...p,rate:v}))} unit="%"/>
+        <div style={{display:"flex",gap:10,marginTop:4}}><button onClick={()=>setLoanModal(null)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={saveLoan} style={{...S.btn("#fff",C.terracotta),flex:2}}>저장하기</button></div>
+      </div></div>)}
+
+      {/* ── 투자 추가/수정 ── */}
+      {invModal!==null&&(<div style={S.overlay} onClick={()=>setInvModal(null)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>{invModal==="add"?"📈 투자 추가":"📈 투자 수정"}</div>
+        <div style={{fontSize:12,color:C.sub,marginBottom:16}}>투자 정보를 입력해 주세요</div>
+        <Field label="투자명" placeholder="예: ETF (S&P 500)" value={invForm.name} onChange={v=>setInvForm(p=>({...p,name:v}))}/>
+        <Field label="투자 금액" type="number" placeholder="2000000" value={invForm.amount} onChange={v=>setInvForm(p=>({...p,amount:v}))} unit="원"/>
+        <Field label="연 수익률 (예상)" type="number" placeholder="8.2" value={invForm.returns} onChange={v=>setInvForm(p=>({...p,returns:v}))} unit="%"/>
+        {invForm.amount&&invForm.returns&&(<div style={{...S.card,background:C.sageLight,padding:"12px 14px",marginBottom:12}}><div style={{fontSize:12,color:C.sage}}>예상 연간 수익</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.sage}}>+{fmt(Math.round(Number(invForm.amount)*(Number(invForm.returns)/100)))}원</div></div>)}
+        <div style={{display:"flex",gap:10,marginTop:4}}><button onClick={()=>setInvModal(null)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={saveInv} style={{...S.btn("#fff",C.blue),flex:2}}>저장하기</button></div>
+      </div></div>)}
+
+      {/* ── 상환/납입 ── */}
+      {payModal!==null&&(<div style={S.overlay} onClick={()=>setPayModal(null)}><div style={S.sheet} onClick={e=>e.stopPropagation()}>
+        <div style={{fontWeight:700,fontSize:16,marginBottom:4}}>{payModal.type==="loan"?"💳 상환금 입력":"💰 추가 납입"}</div>
+        <div style={{fontSize:12,color:C.sub,marginBottom:16}}>{payModal.name}</div>
+        <Field label={payModal.type==="loan"?"상환 금액":"납입 금액"} type="number" placeholder="350000" value={payAmount} onChange={setPayAmount} unit="원"/>
+        {payModal.type==="loan"&&payAmount&&(<div style={{...S.card,background:C.terracottaLight,padding:"12px 14px",marginBottom:12}}><div style={{fontSize:12,color:C.terracotta}}>상환 후 잔여원금</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.terracotta}}>{fmt(Math.max(0,(loans.find(l=>l.id===payModal.id)?.remaining||0)-Number(payAmount)))}원</div></div>)}
+        {payModal.type==="inv"&&payAmount&&(<div style={{...S.card,background:C.sageLight,padding:"12px 14px",marginBottom:12}}><div style={{fontSize:12,color:C.sage}}>납입 후 총 금액</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:C.sage}}>{fmt((investments.find(i=>i.id===payModal.id)?.amount||0)+Number(payAmount))}원</div></div>)}
+        <div style={{display:"flex",gap:10,marginTop:4}}><button onClick={()=>setPayModal(null)} style={{...S.btn(C.sub,C.bg),flex:1}}>취소</button><button onClick={applyPayment} style={{...S.btn("#fff",payModal.type==="loan"?C.terracotta:C.blue),flex:2}}>적용하기</button></div>
+      </div></div>)}
+
+      {/* ── 삭제 확인 ── */}
+      {confirmDel!==null&&(<div style={{...S.overlay,alignItems:"center",justifyContent:"center"}} onClick={()=>setConfirmDel(null)}><div style={{background:C.card,borderRadius:20,padding:"24px 22px",width:300,boxShadow:"0 8px 32px rgba(0,0,0,0.15)"}} onClick={e=>e.stopPropagation()}>
+        <div style={{fontSize:28,textAlign:"center",marginBottom:10}}>🗑</div>
+        <div style={{fontWeight:700,fontSize:16,color:C.text,textAlign:"center",marginBottom:6}}>삭제할까요?</div>
+        <div style={{fontSize:13,color:C.sub,textAlign:"center",marginBottom:20,lineHeight:1.6}}>
+          <span style={{fontWeight:700,color:C.text}}>"{confirmDel.name}"</span>을 삭제하면<br/>
+          {confirmDel.type==="cat"&&"관련 예산 설정도 함께 삭제됩니다."}
+          {confirmDel.type==="loan"&&"대출 정보가 사라집니다."}
+          {confirmDel.type==="inv"&&"투자 정보가 사라집니다."}
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <button onClick={()=>setConfirmDel(null)} style={{...S.btn(C.sub,C.bg),flex:1,fontSize:13}}>취소</button>
+          <button onClick={()=>{
+            if(confirmDel.type==="cat") deleteCat(confirmDel.id);
+            else if(confirmDel.type==="loan"){setLoans(p=>p.filter(l=>l.id!==confirmDel.id));setConfirmDel(null);}
+            else{setInvestments(p=>p.filter(i=>i.id!==confirmDel.id));setConfirmDel(null);}
+          }} style={{...S.btn("#fff",C.terracotta),flex:1,fontSize:13}}>삭제</button>
+        </div>
+      </div></div>)}
+
+      {/* TAB BAR */}
+      <div style={S.tabBar}>
+        {[{id:"home",icon:"🏠",label:"홈"},{id:"record",icon:"📝",label:"기록"},{id:"analysis",icon:"📊",label:"분석"},{id:"budget",icon:"🎯",label:"예산"},{id:"goals",icon:"🌱",label:"목표"}].map(t=>(
+          <button key={t.id} style={S.tabBtn(tab===t.id)} onClick={()=>setTab(t.id)}>
+            <span style={{fontSize:20}}>{t.icon}</span>
+            <span style={S.tabLabel(tab===t.id)}>{t.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<BudgetApp/>);
+</script>
+<script>
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>{
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    });
+  }
+</script>
+</body>
+</html>
